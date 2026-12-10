@@ -1,6 +1,6 @@
 # Himanshu Gondaliya — engineering portfolio
 
-Angular and FastAPI portfolio for Himanshu Gondaliya, a Python Backend & Product Engineer. The professional homepage is at `/`; Phase 4 adds three review-gated case study pages at `/work`. `/lab` remains an Engineering Lab layout. Detailed case study evidence, approved screenshots and interactive engineering demonstrations remain pending their respective source material and future requests.
+Angular and FastAPI portfolio for Himanshu Gondaliya, a Python Backend & Product Engineer. The professional homepage is at `/`; Phase 4 adds three review-gated case study pages at `/work`. `/lab` remains an Engineering Lab layout. Detailed case study evidence, approved screenshots and interactive engineering demonstrations remain pending their respective source material and future requests. 
 
 ## Requirements
 
