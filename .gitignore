@@ -1,0 +1,34 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Angular
+node_modules/
+.angular/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Local tooling and editor files
+.tools/
+node-portable.zip
+node-shasums.txt
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

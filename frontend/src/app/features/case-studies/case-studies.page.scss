@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  animation: page-arrive 420ms ease-out both;
+}
+.work-page {
+  padding-block: clamp(4rem, 8vw, 8rem) clamp(6rem, 10vw, 10rem);
+}
+.work-page__intro {
+  max-width: 58rem;
+  margin-bottom: clamp(4rem, 7vw, 7rem);
+}
+.text-link {
+  display: inline-block;
+  margin-bottom: 3rem;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+.text-link:hover {
+  color: var(--color-accent);
+}
+.work-page__intro h1 {
+  margin: 0.5rem 0 1.5rem;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+}
+.work-page__intro > p:last-child {
+  max-width: 43rem;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+.work-page__section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+.work-page__section-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+}
+.work-page__section-heading p {
+  max-width: 19rem;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+.work-page__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding-block: 1.3rem;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.work-page__filters button {
+  min-height: 2.6rem;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.83rem;
+  font-weight: 620;
+}
+.work-page__filters button:hover {
+  color: var(--color-text);
+}
+.work-page__filters button.is-selected {
+  border-color: #315e58;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.work-page__result {
+  margin: 1.4rem 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.work-page__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 950px) {
+  .work-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .work-page__section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .work-page__grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    animation: none;
+  }
+}

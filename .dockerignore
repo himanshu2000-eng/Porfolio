@@ -1,0 +1,14 @@
+.git
+.tools
+.uv-cache
+.env
+**/.env
+**/.venv
+**/node_modules
+**/dist
+**/.angular
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/coverage
+**/*.log

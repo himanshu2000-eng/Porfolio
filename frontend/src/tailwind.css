@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-portfolio-canvas: var(--color-canvas);
+  --color-portfolio-surface: var(--color-surface);
+  --color-portfolio-accent: var(--color-accent);
+  --color-portfolio-text: var(--color-text);
+}

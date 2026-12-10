@@ -1,2 +1,99 @@
-# Porfolio
-My porfolio
+# Himanshu Gondaliya — engineering portfolio
+
+Angular and FastAPI portfolio for Himanshu Gondaliya, a Python Backend & Product Engineer. The professional homepage is at `/`; Phase 4 adds three review-gated case study pages at `/work`. `/lab` remains an Engineering Lab layout. Detailed case study evidence, approved screenshots and interactive engineering demonstrations remain pending their respective source material and future requests.
+
+## Requirements
+
+- Node.js 26 and npm 11 for the Angular 22 frontend.
+- Python 3.13 and [uv](https://docs.astral.sh/uv/) for the FastAPI backend.
+- Docker Compose for the PostgreSQL development database or the full development stack.
+
+The selected versions are recorded in [the Phase 1 report](docs/reports/PHASE_01_IMPLEMENTATION_REPORT.md). Dependencies are locked in `frontend/package-lock.json` and `backend/uv.lock`. The [Phase 2 report](docs/reports/PHASE_02_IMPLEMENTATION_REPORT.md) records the design work; the [Phase 3 report](docs/reports/PHASE_03_IMPLEMENTATION_REPORT.md) records the homepage; the [Phase 4 report](docs/reports/PHASE_04_IMPLEMENTATION_REPORT.md) records the case study presentation and evidence limits.
+
+## Local development: separate processes
+
+Run from the repository root. In PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+docker compose --env-file .env -f infra/compose.yaml up -d db
+```
+
+In a second terminal:
+
+```powershell
+Set-Location backend
+uv sync --locked
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+In a third terminal:
+
+```powershell
+Set-Location frontend
+npm ci
+npm start
+```
+
+Open `http://localhost:4200`. The Angular development proxy sends `/api` requests to `http://localhost:8000`. The PostgreSQL container listens on local port `5433` to avoid the usual `5432` conflict. Check `http://localhost:8000/api/v1/health` for liveness and `http://localhost:8000/api/v1/ready` for database readiness. `/ready` returns 503 until the database is reachable.
+
+To stop the database after development:
+
+```powershell
+docker compose --env-file .env -f infra/compose.yaml down
+```
+
+## Local development: full Compose stack
+
+After copying `.env.example` to `.env`:
+
+```powershell
+docker compose --env-file .env -f infra/compose.yaml up --build
+```
+
+The frontend, API, and database use ports `4200`, `8000`, and `5433` respectively. Run the baseline migration in another terminal:
+
+```powershell
+docker compose --env-file .env -f infra/compose.yaml exec api alembic upgrade head
+```
+
+## Checks
+
+```powershell
+Set-Location frontend
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+```
+
+For Playwright on Windows, start `npm start -- --host 127.0.0.1` in another terminal, then run `npm run e2e` in `frontend/`. On Linux CI, Playwright starts and stops the Angular server itself.
+
+```powershell
+Set-Location backend
+uv sync --locked
+uv run ruff check .
+uv run python -m compileall -q app migrations
+uv run pytest -q
+```
+
+The real database integration test runs when `INTEGRATION_DATABASE=1` and `DATABASE_URL` points to a running PostgreSQL database. CI runs the migration and this test with an isolated service database.
+
+## Production configuration
+
+`infra/compose.prod.yaml` is a production build foundation, not a deployment. Provide `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, a full `DATABASE_URL` using host `db`, and comma-separated HTTPS `CORS_ORIGINS` through a private environment file. The frontend Nginx container binds to `127.0.0.1:8080` by default, intended for an external TLS reverse proxy. Deployment, secret management, monitoring, and release checks remain Phase 6 work.
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| `frontend/` | Angular standalone application, lazy route, typed API client, styles, tests |
+| `backend/` | FastAPI application, configuration, API, persistence, migrations, tests |
+| `infra/` | Development and production Compose files and Nginx config |
+| `.github/workflows/` | CI checks |
+| `docs/` | Blueprint, architecture, design, provenance, security, status, reports |
+
+Read [AGENTS.md](AGENTS.md) before changing the repository. See [implementation status](docs/IMPLEMENTATION_STATUS.md) for verified progress and [content source](docs/CONTENT_SOURCE.md) for publication gates. Do not add unapproved professional claims, assets, or profile links.
