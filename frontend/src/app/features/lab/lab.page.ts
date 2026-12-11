@@ -14,8 +14,8 @@ interface LabModule {
   readonly number: string;
   readonly title: string;
   readonly description: string;
-  readonly phase: '04' | '05';
   readonly symbol: string;
+  readonly route?: string;
 }
 
 @Component({
@@ -36,12 +36,11 @@ interface LabModule {
     <main id="main" class="lab-page container">
       <div class="lab-hero">
         <div class="lab-hero__copy">
-          <p class="eyebrow">ENGINEERING LAB / INTERFACE PREVIEW</p>
-          <h1>Systems you can<br /><span>eventually explore.</span></h1>
+          <p class="eyebrow">ENGINEERING LAB / SYNTHETIC DEMONSTRATIONS</p>
+          <h1>Systems you can<br /><span>explore.</span></h1>
           <p>
-            This is the layout for future interactive demonstrations. Every planned scenario will
-            use synthetic data, with clear boundaries between professional experience and portfolio
-            experiments.
+            Explore a working accounting demonstration and previews of future modules. All
+            demonstrated data is synthetic and separate from professional systems.
           </p>
           <div class="lab-hero__actions">
             <button appButton type="button" (click)="aboutDialog.open()">
@@ -61,12 +60,12 @@ interface LabModule {
         <div class="section-heading">
           <div>
             <p class="eyebrow">01 / MODULES</p>
-            <h2 id="modules-title">The experiments ahead.</h2>
+            <h2 id="modules-title">Explore the lab.</h2>
           </div>
           <div class="lab-section__note">
             <span>Portfolio demos · synthetic data</span
             ><app-tooltip
-              text="These planned demos will use invented data and will not connect to employer or client systems."
+              text="All demonstrations use invented data and do not connect to employer or client systems."
               label="What does synthetic data mean?"
             />
           </div>
@@ -78,11 +77,11 @@ interface LabModule {
             appField
             id="lab-search-input"
             type="search"
-            placeholder="Search planned modules"
+            placeholder="Search modules"
             [value]="query()"
             (input)="onSearch($event)"
         /></label>
-        <p class="lab-count" aria-live="polite">{{ filteredModules().length }} planned modules</p>
+        <p class="lab-count" aria-live="polite">{{ filteredModules().length }} modules</p>
         @if (filteredModules().length) {
           <div class="lab-grid">
             @for (module of filteredModules(); track module.number) {
@@ -95,14 +94,18 @@ interface LabModule {
                   <h3>{{ module.title }}</h3>
                   <p>{{ module.description }}</p>
                 </div>
-                <span class="lab-module__status">Planned for Phase {{ module.phase }}</span>
+                @if (module.route) {
+                  <a appButton routerLink="/lab/accounting">Open accounting demo</a>
+                } @else {
+                  <span class="lab-module__status">Planned for a later phase</span>
+                }
               </article>
             }
           </div>
         } @else {
           <app-empty-state
             title="No modules match"
-            message="Try a different search term to explore the planned lab."
+            message="Try a different search term to explore the lab."
           />
         }
       </section>
@@ -160,9 +163,8 @@ interface LabModule {
 
     <app-dialog #aboutDialog title="A lab for clear demonstrations">
       <p>
-        The Engineering Lab is a planned collection of small, synthetic examples. The layout and UI
-        states are ready; the accounting, real-time, API and AI demonstrations are not implemented
-        in this phase.
+        The accounting demonstration is implemented with synthetic data and temporary isolated
+        sessions. Other modules remain planned.
       </p>
       <p>
         Each demo will explain what is simulated and what was verified before it is presented as
@@ -180,43 +182,38 @@ export class LabPage {
     {
       number: '01',
       title: 'Accounting engine',
-      description: 'Explore a bounded, synthetic transaction flow.',
-      phase: '04',
+      description: 'Create and reconcile synthetic INR invoices and bills.',
+      route: '/lab/accounting',
       symbol: '∑',
     },
     {
       number: '02',
       title: 'Real-time channel',
       description: 'Inspect a WebSocket exchange with synthetic events.',
-      phase: '04',
       symbol: '↝',
     },
     {
       number: '03',
       title: 'API playground',
       description: 'Send sample requests to allowlisted demo endpoints.',
-      phase: '04',
       symbol: '{ }',
     },
     {
       number: '04',
       title: 'RAG explorer',
       description: 'Ask questions over an approved, curated corpus.',
-      phase: '05',
       symbol: '⌁',
     },
     {
       number: '05',
       title: 'Portfolio assistant',
       description: 'Explore answers grounded in approved portfolio content.',
-      phase: '05',
       symbol: '✳',
     },
     {
       number: '06',
       title: 'Agent tools',
       description: 'See bounded, allowlisted tool calls over synthetic tasks.',
-      phase: '05',
       symbol: '◇',
     },
   ];

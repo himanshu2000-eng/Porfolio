@@ -103,7 +103,7 @@ export const caseStudies: readonly CaseStudy[] = [
       },
     ],
     stack: ['FastAPI · supplied topic'],
-    relatedDemo: 'Accounting engine · planned portfolio demo with synthetic data',
+    relatedDemo: 'Accounting engine · portfolio demo with synthetic data',
   },
   {
     slug: 'cloakroom-communication-platform',

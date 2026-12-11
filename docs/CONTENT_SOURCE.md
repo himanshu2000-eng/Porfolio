@@ -60,3 +60,13 @@ The owner supplied these project titles and topic lists in the Phase 4 request. 
 | Cloakroom Flutter Mobile | Flutter architecture; REST API integration; WebSocket lifecycle; cross-platform interface; WebRTC integration; push notifications; mobile resource management; automated testing and release hardening | Same evidence fields, including actual test/release practices and mobile assets |
 
 The three pages in `frontend/src/app/features/case-studies/` present all supplied topics as a review inventory. Every unsourced narrative section is visibly marked **Verified detail pending**. The technology lists include only technology names explicitly provided by the owner; their exact roles and versions need review. No company or client screenshots, code, measurements, system topology or project-specific security claims were added. A related Engineering Lab link points to a planned, separate synthetic portfolio demo, not to the professional project.
+
+## Phase 5 architecture and screenshot boundary
+
+The Phase 5 request names components and three workflows for visualization. It does not supply a verified project topology, implementation roles, persistence model, authentication scheme, message guarantees, state-management package or calling signaling path. All six diagrams are visibly labeled conceptual and use conditional language for connections and responsibilities. No diagram is evidence of individual contribution or actual deployment.
+
+No approved project screenshot files or publication rights were available when Phase 5 was implemented. The gallery approval ledger (`frontend/src/app/content/approved-screenshots.ts`) is empty for all three projects. Phase report screenshots from the portfolio itself are not project evidence and are not used in the gallery.
+
+## Phase 6 synthetic accounting content
+
+The accounting simulator uses invented counterparties (`Demo Customer A/B` and `Sample Vendor A/B`) and predefined synthetic amounts. The chart of accounts, journal examples, scenarios and explanatory copy are educational model choices, not descriptions of Fuel Station ERP implementation. The case study links to the separate demo with an explicit synthetic-data label. No proprietary code, records, customer names or accounting outcomes were incorporated.

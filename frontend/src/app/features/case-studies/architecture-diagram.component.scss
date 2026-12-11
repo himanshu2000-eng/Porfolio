@@ -1,0 +1,191 @@
+:host {
+  display: block;
+}
+.diagram {
+  margin: 1.5rem 0 2.5rem;
+  padding: 1.2rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.diagram__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.diagram__heading h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.diagram__heading p,
+.diagram__hint {
+  margin: 0.4rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+.diagram__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.diagram__controls output {
+  min-width: 3.2rem;
+  text-align: center;
+  font: 0.8rem var(--font-mono);
+}
+.diagram__controls button {
+  min-width: 2.4rem;
+}
+.diagram__hint {
+  margin-block: 1rem 0.5rem;
+}
+.diagram__viewport {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 0.8rem;
+  background: #0d1418;
+}
+.diagram__viewport:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.diagram__canvas {
+  position: relative;
+  width: 860px;
+  height: 480px;
+  transform-origin: top left;
+}
+.diagram__canvas svg {
+  position: absolute;
+  inset: 0;
+}
+.diagram__canvas line {
+  stroke: #8999a6;
+  stroke-width: 2;
+}
+.diagram__node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 180px;
+  min-height: 72px;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid #5c9ad4;
+  border-radius: 0.7rem;
+  background: #172634;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+.diagram__node[data-kind='service'] {
+  border-color: #4fb5a4;
+  background: #16302d;
+}
+.diagram__node[data-kind='data'] {
+  border-color: #bd9be7;
+  background: #2b2039;
+}
+.diagram__node[data-kind='boundary'] {
+  border-color: #d8ad6b;
+  background: #32291d;
+}
+.diagram__node:hover,
+.diagram__node--selected {
+  box-shadow: 0 0 0 3px var(--color-accent);
+}
+.diagram__node:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.diagram__node-kind {
+  color: #d7e4e9;
+  font: 0.63rem var(--font-mono);
+  text-transform: uppercase;
+}
+.diagram__node strong {
+  font-size: 0.81rem;
+}
+.diagram__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding-block: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+.diagram__legend strong {
+  color: var(--color-text);
+}
+.diagram__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.diagram__legend i {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid #5c9ad4;
+  border-radius: 0.2rem;
+}
+.diagram__legend i[data-kind='service'] {
+  border-color: #4fb5a4;
+}
+.diagram__legend i[data-kind='data'] {
+  border-color: #bd9be7;
+}
+.diagram__legend i[data-kind='boundary'] {
+  border-color: #d8ad6b;
+}
+.diagram__inspector {
+  padding: 1rem;
+  border: 1px solid #3d5e57;
+  border-radius: 0.8rem;
+  background: #11201d;
+}
+.diagram__inspector h4 {
+  margin: 0 0 0.8rem;
+}
+.diagram__inspector dl {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+.diagram__inspector dt {
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.diagram__inspector dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.83rem;
+}
+.diagram__alternative {
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.83rem;
+}
+.diagram__alternative summary {
+  color: var(--color-text);
+  cursor: pointer;
+}
+.diagram__alternative li {
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 650px) {
+  .diagram {
+    padding: 0.8rem;
+  }
+  .diagram__controls {
+    width: 100%;
+  }
+  .diagram__viewport {
+    max-height: 26rem;
+  }
+}

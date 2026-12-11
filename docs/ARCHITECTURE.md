@@ -85,3 +85,17 @@ docs/         Decisions, content provenance, operations, status, reports
 | Persistence for demos | Add only if sessions or retrieval require it; define retention first |
 | AI provider and embedding model | Choose after cost, privacy, support, and provider portability review in Phase 5 |
 | Contact delivery | Select only after an approved destination and abuse controls are defined |
+
+## Phase 5 interactive case study diagrams
+
+The case study page loads typed, static diagram definitions from `frontend/src/app/content/architecture-diagrams.ts`. Each project has a conceptual system view and a conceptual workflow. A controlled SVG layer draws proposed connections; native buttons represent selectable components and a text panel exposes responsibilities, technology status and engineering considerations. Zoom changes only local presentation. There are no network calls or project data.
+
+These views are editorial concepts derived from the supplied topic lists and the Phase 5 requested component lists. They do not verify the topology of any professional system. The existing actual-architecture review section remains pending sanitized owner approval. Screenshot data lives in a separate approval ledger and is empty until sanitized files and rights are provided.
+
+## Phase 6 accounting demonstration
+
+`backend/app/services/accounting.py` is a pure, synthetic `Decimal` ledger. A document begins in draft; confirmation creates a balanced journal entry; a payment allocates exact two-decimal INR amounts to one or more confirmed documents and creates a balanced settlement entry. All allocations are validated before mutation. Server snapshots derive outstanding balances, payment status, receivables, payables, trial balance and simplified profit and loss from authoritative ledger state.
+
+`backend/app/api/accounting.py` exposes bounded operations under `/api/v1/accounting`. Each visitor receives an opaque, HttpOnly, SameSite cookie. Only its hash is used as a store key. The in-memory ledger expires 30 minutes after creation, with a 200-session cap. The API has per-session and session-creation limits, a 4 KiB request-body limit, fixed synthetic counterparties and maximum document/payment counts. The Angular `/lab/accounting` route uses the same-origin API proxy and displays server results plus the last request/response. It never calculates authoritative balances. No database tables, professional system integration or external provider calls were added.
+
+The in-memory store is process-local. A deployment with multiple API workers or replicas would need a shared, expiring session store before this demo could be relied upon across workers. Server restarts clear all demo sessions.

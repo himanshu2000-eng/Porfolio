@@ -10,6 +10,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/lab/lab.page').then((module) => module.LabPage),
   },
   {
+    path: 'lab/accounting',
+    loadComponent: () =>
+      import('./features/accounting/accounting.page').then((module) => module.AccountingPage),
+  },
+  {
     path: 'work',
     loadComponent: () =>
       import('./features/case-studies/case-studies.page').then((module) => module.CaseStudiesPage),

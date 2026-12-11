@@ -90,8 +90,8 @@ test('mobile project page is readable and routes to the lab plan', async ({ page
     () => document.documentElement.scrollWidth > window.innerWidth + 1,
   );
   expect(overflow).toBe(false);
-  await page.getByRole('link', { name: 'View lab plan' }).click();
-  await expect(page).toHaveURL(/\/lab$/);
+  await page.getByRole('link', { name: 'Open accounting demo' }).click();
+  await expect(page).toHaveURL(/\/lab\/accounting$/);
 });
 
 test('tablet index and detail retain a readable layout', async ({ page }) => {

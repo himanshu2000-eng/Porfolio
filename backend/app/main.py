@@ -8,7 +8,9 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.responses import Response
 
+from app.api.accounting import router as accounting_router
 from app.api.health import router as health_router
+from app.core.body_limit import AccountingBodyLimit
 from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
 from app.core.logging import configure_logging
@@ -22,11 +24,12 @@ app = FastAPI(
     version="0.1.0",
     docs_url=None if settings.app_env == "production" else "/docs",
 )
+app.add_middleware(AccountingBodyLimit)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
     allow_credentials=False,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["Content-Type", "X-Request-ID"],
 )
 
@@ -52,3 +55,4 @@ async def request_logging(
 
 register_exception_handlers(app)
 app.include_router(health_router, prefix="/api/v1")
+app.include_router(accounting_router, prefix="/api/v1")

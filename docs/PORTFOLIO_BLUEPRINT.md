@@ -36,7 +36,9 @@ Only an explicitly requested phase may be implemented. A phase may be split furt
 | 2 — Premium UI and design system | Dark-first responsive Bento system, shared controls, navigation and Engineering Lab layout | Mobile and keyboard review; build and browser checks |
 | 3 — Professional homepage and profile | Approved identity, professional summary, dated-only-if-sourced timeline, interactive skill categories, featured project placeholders, lab preview and graceful missing-asset actions | Content fact check, responsive and keyboard review, build and browser checks |
 | 4 — Professional engineering case studies | Three owner-named project pages, topic inventories, source review states, filtering and responsive presentation | Every published narrative claim and asset has approved evidence; unsourced detail is visibly pending |
-| Later explicit phase — Engineering lab | Synthetic accounting engine, real-time WebSocket demo, bounded API playground | Behavior, reset paths, rate limits, accessibility, and API tests verified |
+| 5 — Interactive system architecture | Conceptual, evidence-labeled diagrams and workflow views; screenshot gallery shell gated by asset approval | Interaction, mobile, accessibility and content checks; Phase 5 report |
+| 6 — Interactive accounting engine simulator | Synthetic INR ledger, invoices, bills, payments, reconciliation, reports, session isolation and browser controls | Accounting invariants, security bounds and browser flow tests; Phase 6 report |
+| Later explicit phase — Remaining engineering lab | Real-time WebSocket demo and bounded API playground | Behavior, reset paths, rate limits, accessibility, and API tests verified |
 | Later explicit phase — AI lab | Provider-independent AI adapter, curated RAG demo, portfolio assistant, allowlisted agent tools | Grounding and fallback behavior, prompt abuse checks, cost controls, and tests verified |
 | Later explicit phase — Production hardening | Contact workflow, monitoring, deployment configuration, security review, performance and accessibility pass, production CI | End-to-end and deployment checks, documented operational runbook, no known release-blocking issues |
 
@@ -50,8 +52,9 @@ Dependencies and exact versions are deliberately unselected in Phase 0. Before P
 | Professional homepage, profile and interactive skills | 3 |
 | Resume download, GitHub and LinkedIn integration | After approved assets and URLs are supplied in an explicitly requested phase |
 | Three case study pages and project filtering | 4; narrative detail and screenshots remain gated by source and asset approval |
-| Interactive architecture diagrams and approved screenshots | Later explicit phase or Phase 4 completion when approved source material is supplied |
-| Accounting simulator, WebSocket demonstration, API playground | Later explicit phase |
+| Interactive architecture diagrams and approved screenshots | 5; conceptual diagrams are labeled, and actual project diagrams/screenshots remain gated by approval |
+| Accounting simulator | 6 |
+| WebSocket demonstration and API playground | Later explicit phase |
 | RAG, AI portfolio assistant, agent tool-calling playground | Later explicit phase |
 | Contact form | Later explicit phase |
 | SEO, accessibility, and mobile optimization | Begin in 1–2; verify comprehensively in 6 |

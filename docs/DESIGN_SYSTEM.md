@@ -72,3 +72,11 @@ The hero gives the supplied professional headline priority, with four actions th
 ## Phase 4 case study presentation
 
 The case study index reuses project cards and adds pressed-state domain filters with an announced result count. Detail pages use a large project heading, a visible evidence-status note, a desktop table of contents and a single-column mobile reading order. Supplied topics appear in a compact inventory. Unsourced narrative sections share a distinct pending-evidence panel; the screenshot area explicitly states that no approved images are available. The related demo panel labels its destination as a separate, planned synthetic portfolio experience.
+
+## Phase 5 diagram interaction
+
+Diagram nodes use native buttons with pressed state and visible focus. The scrollable viewport accepts keyboard focus on narrow screens; the full node and flow text alternative remains available in a disclosure below each view. Zoom is limited to 75–150% with a reset action. Semantic colors identify clients, services, data and boundaries, with the same categories written in the legend. Screenshot lightboxes use native `dialog`, include labels and captions, and restore focus to the opening thumbnail.
+
+## Phase 6 accounting interface
+
+The accounting page uses semantic forms and labeled inputs, document, journal, chart of accounts, trial-balance and profit-and-loss tables with captions and column or row headers. Long tables scroll inside their own viewport on mobile. Request failures are announced with an alert; busy state is announced with a status message and disables mutation controls. The synthetic-data and educational limits are visible before the forms.

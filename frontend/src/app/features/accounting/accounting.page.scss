@@ -1,0 +1,257 @@
+:host {
+  display: block;
+}
+.accounting {
+  padding-block: 2rem 7rem;
+}
+.accounting > nav a {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+.accounting > nav a:hover {
+  color: var(--color-accent);
+}
+.accounting__hero {
+  max-width: 58rem;
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.accounting__hero h1 {
+  margin: 0.7rem 0 1rem;
+  font-size: clamp(3.2rem, 7vw, 6rem);
+}
+.accounting__hero > p:not(.eyebrow) {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+.accounting__notice {
+  padding: 1rem 1.2rem;
+  margin-top: 2rem;
+  border: 1px solid #3d5e57;
+  border-radius: 0.8rem;
+  background: #11201d;
+  color: #c5d8d1;
+  font-size: 0.88rem;
+}
+.accounting__notice strong {
+  color: var(--color-accent);
+}
+.accounting__error {
+  padding: 1rem;
+  border: 1px solid #c77878;
+  border-radius: 0.7rem;
+  background: #311b1b;
+  color: #ffcece;
+}
+.accounting__toolbar,
+.accounting__toolbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.accounting__toolbar {
+  justify-content: space-between;
+}
+.accounting__section {
+  padding-block: 3.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.accounting__section h2 {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+.accounting__section-head {
+  margin-bottom: 1.5rem;
+}
+.accounting__section-head > p:not(.eyebrow),
+.accounting__section > p:not(.eyebrow) {
+  max-width: 64ch;
+  color: var(--color-text-muted);
+}
+.accounting__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+.accounting label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.accounting input,
+.accounting select {
+  min-width: 11rem;
+}
+.accounting__pay-controls {
+  margin-bottom: 1rem;
+}
+.accounting__allocations {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 38rem;
+  margin-bottom: 2rem;
+}
+.accounting__allocations label {
+  grid-template-columns: minmax(0, 1fr) 9rem;
+  align-items: center;
+}
+.accounting__allocations input {
+  min-width: 0;
+  width: 100%;
+}
+.accounting__allocations button {
+  width: fit-content;
+}
+.accounting__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.accounting table {
+  width: 100%;
+  min-width: 38rem;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.accounting caption {
+  padding: 0.7rem 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+}
+.accounting th,
+.accounting td {
+  padding: 0.75rem 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.accounting thead th {
+  color: var(--color-accent);
+  font-size: 0.72rem;
+}
+.accounting tbody th {
+  font-weight: 650;
+}
+.accounting tfoot,
+.accounting__subtotal {
+  background: #16231f;
+  font-weight: 700;
+}
+.accounting__allocation {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+.accounting__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1.5rem 0 2rem;
+}
+.accounting__metrics > div {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.8rem;
+  background: var(--color-surface);
+}
+.accounting__metrics span {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+.accounting__metrics strong {
+  font-size: 1.3rem;
+}
+.accounting__reports {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.accounting__reports table {
+  min-width: 20rem;
+}
+.accounting__principles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  max-width: 70rem;
+}
+.accounting__principles p {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+.accounting__principles strong {
+  color: var(--color-text);
+}
+.accounting__trace {
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0.8rem;
+  background: var(--color-surface);
+}
+.accounting__trace > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  color: var(--color-accent);
+  font: 0.8rem var(--font-mono);
+}
+.accounting__trace h3 {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8rem;
+}
+.accounting__trace pre {
+  max-height: 20rem;
+  overflow: auto;
+  margin: 0;
+  padding: 1rem;
+  color: #cbd9d5;
+  font: 0.76rem var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.accounting__start {
+  padding: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.8rem;
+}
+.accounting__start p {
+  color: var(--color-text-muted);
+}
+@media (max-width: 800px) {
+  .accounting__reports {
+    grid-template-columns: 1fr;
+  }
+  .accounting__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .accounting__form,
+  .accounting__form label,
+  .accounting__form button,
+  .accounting__toolbar > div,
+  .accounting__toolbar button {
+    width: 100%;
+  }
+  .accounting__allocations label {
+    grid-template-columns: 1fr;
+  }
+  .accounting__principles {
+    grid-template-columns: 1fr;
+  }
+  .accounting__metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .accounting__metrics strong {
+    font-size: 1rem;
+  }
+}

@@ -3,11 +3,15 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { caseStudies } from '../../content/case-studies';
+import { architectureDiagrams } from '../../content/architecture-diagrams';
+import { approvedScreenshots } from '../../content/approved-screenshots';
+import { ArchitectureDiagramComponent } from './architecture-diagram.component';
+import { ScreenshotGalleryComponent } from './screenshot-gallery.component';
 import { ButtonDirective } from '../../shared/ui/button.directive';
 
 @Component({
   selector: 'app-case-study-detail-page',
-  imports: [RouterLink, ButtonDirective],
+  imports: [RouterLink, ButtonDirective, ArchitectureDiagramComponent, ScreenshotGalleryComponent],
   template: `
     <main id="main" class="case-detail container">
       @if (study(); as project) {
@@ -79,9 +83,13 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
                 </div>
                 @if (section.id === 'architecture-overview') {
                   <p class="case-section__caption">
-                    An actual system diagram will be added only after a sanitized architecture
-                    summary is approved. The topic inventory above is not a topology diagram.
+                    Actual implementation topology remains pending owner-approved, sanitized
+                    evidence. The interactive views below are conceptual interpretations of the
+                    supplied topics.
                   </p>
+                  @for (diagram of diagrams(project.slug); track diagram.id) {
+                    <app-architecture-diagram [diagram]="diagram" />
+                  }
                 }
               </section>
             }
@@ -103,14 +111,7 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
             <section id="screenshots" class="case-section" aria-labelledby="screenshots-title">
               <p class="eyebrow">11 / VISUAL EVIDENCE</p>
               <h2 id="screenshots-title">Approved screenshots</h2>
-              <div class="screenshot-placeholder" role="note">
-                <span class="screenshot-placeholder__mark" aria-hidden="true">□</span>
-                <strong>No approved screenshots supplied</strong>
-                <p>
-                  Project images will appear only after the owner supplies sanitized files and
-                  confirms usage rights.
-                </p>
-              </div>
+              <app-screenshot-gallery [images]="screenshots(project.slug)" />
             </section>
 
             <section id="related-demo" class="case-section" aria-labelledby="related-demo-title">
@@ -120,13 +121,19 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
                 <div>
                   <strong>{{ project.relatedDemo }}</strong>
                   <p>
-                    This is a separate portfolio demonstration. It will use synthetic data and is
-                    not an interface to the professional project.
+                    This is a separate portfolio demonstration using synthetic data. It is not an
+                    interface to the professional project.
                   </p>
                 </div>
-                <a appButton variant="outline" routerLink="/lab"
-                  >View lab plan <span aria-hidden="true">↗</span></a
-                >
+                @if (project.slug === 'fuel-station-erp') {
+                  <a appButton variant="outline" routerLink="/lab/accounting"
+                    >Open accounting demo <span aria-hidden="true">↗</span></a
+                  >
+                } @else {
+                  <a appButton variant="outline" routerLink="/lab"
+                    >View lab plan <span aria-hidden="true">↗</span></a
+                  >
+                }
               </div>
             </section>
           </article>
@@ -153,4 +160,6 @@ export class CaseStudyDetailPage {
     initialValue: this.route.snapshot.paramMap.get('slug'),
   });
   readonly study = computed(() => caseStudies.find((item) => item.slug === this.slug()));
+  readonly diagrams = (slug: string) => architectureDiagrams[slug] ?? [];
+  readonly screenshots = (slug: string) => approvedScreenshots[slug] ?? [];
 }
