@@ -23,6 +23,7 @@ export interface PortfolioContent {
     readonly currentRole: string;
   };
   readonly resumeUrl: string | null;
+  readonly resumeVersion: string | null;
   readonly skills: readonly SkillCategory[];
 }
 
@@ -51,6 +52,7 @@ export const portfolioContent: PortfolioContent = {
     currentRole: 'Python Developer at Keypress IT Service, based in Rajkot, Gujarat.',
   },
   resumeUrl: null,
+  resumeVersion: null,
   skills: [
     {
       id: 'backend',

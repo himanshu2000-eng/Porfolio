@@ -38,8 +38,12 @@ Only an explicitly requested phase may be implemented. A phase may be split furt
 | 4 — Professional engineering case studies | Three owner-named project pages, topic inventories, source review states, filtering and responsive presentation | Every published narrative claim and asset has approved evidence; unsourced detail is visibly pending |
 | 5 — Interactive system architecture | Conceptual, evidence-labeled diagrams and workflow views; screenshot gallery shell gated by asset approval | Interaction, mobile, accessibility and content checks; Phase 5 report |
 | 6 — Interactive accounting engine simulator | Synthetic INR ledger, invoices, bills, payments, reconciliation, reports, session isolation and browser controls | Accounting invariants, security bounds and browser flow tests; Phase 6 report |
-| Later explicit phase — Remaining engineering lab | Real-time WebSocket demo and bounded API playground | Behavior, reset paths, rate limits, accessibility, and API tests verified |
-| Later explicit phase — AI lab | Provider-independent AI adapter, curated RAG demo, portfolio assistant, allowlisted agent tools | Grounding and fallback behavior, prompt abuse checks, cost controls, and tests verified |
+| 7 — Real-time WebSocket engineering lab | Isolated synthetic two-client room, receipts, presence, health and live payload inspection | Protocol, isolation, reconnect, rate and browser tests; Phase 7 report |
+| 8 — Interactive FastAPI playground | Fixed-catalog API client with live synthetic endpoints, curated OpenAPI and accounting examples | Real requests, security bounds, failure states, accessibility and browser tests; Phase 8 report |
+| 9 — RAG and AI portfolio assistant | Curated public corpus, pgvector retrieval, configurable provider, grounded answers and labeled offline examples | Retrieval and grounding tests, request bounds, browser checks and Phase 9 report |
+| 10 — AI agent tool-calling playground | Eight allowlisted public or synthetic tools, structured provider calls, manual inspection and observable traces | Schema, limit, provider failure, browser and abuse checks; Phase 10 report |
+| 11 — Professional integrations | Verified public profile links, cached public GitHub repositories, gated versioned resume and validated contact delivery | Public-only and provider-failure tests, responsive review, Phase 11 report |
+| 12 — Final production readiness and release audit | Cross-phase functional, visual, SEO, performance, security and deployment review; fix confirmed issues without publishing | Actual local results, release gates, runbook and final readiness report |
 | Later explicit phase — Production hardening | Contact workflow, monitoring, deployment configuration, security review, performance and accessibility pass, production CI | End-to-end and deployment checks, documented operational runbook, no known release-blocking issues |
 
 Dependencies and exact versions are deliberately unselected in Phase 0. Before Phase 1, verify Angular/TypeScript/Node/Tailwind compatibility and Python/FastAPI/Pydantic/PostgreSQL/pgvector support using current official documentation. Recheck AI, testing, and deployment packages in their implementation phases.
@@ -50,18 +54,21 @@ Dependencies and exact versions are deliberately unselected in Phase 0. Before P
 | --- | --- |
 | Dark theme, Bento Grid and shared UI system | 2 |
 | Professional homepage, profile and interactive skills | 3 |
-| Resume download, GitHub and LinkedIn integration | After approved assets and URLs are supplied in an explicitly requested phase |
+| GitHub and LinkedIn integration | 11; exact profile URLs supplied by owner |
+| Resume viewing and download | 11 implementation; publication gated by owner-approved versioned PDF |
 | Three case study pages and project filtering | 4; narrative detail and screenshots remain gated by source and asset approval |
 | Interactive architecture diagrams and approved screenshots | 5; conceptual diagrams are labeled, and actual project diagrams/screenshots remain gated by approval |
 | Accounting simulator | 6 |
-| WebSocket demonstration and API playground | Later explicit phase |
-| RAG, AI portfolio assistant, agent tool-calling playground | Later explicit phase |
-| Contact form | Later explicit phase |
-| SEO, accessibility, and mobile optimization | Begin in 1–2; verify comprehensively in 6 |
+| WebSocket demonstration | 7 |
+| API playground | 8 |
+| RAG and AI portfolio assistant | 9 |
+| Agent tool-calling playground | 10 |
+| Contact form | 11; sending gated by approved recipient and provider settings |
+| SEO, accessibility, and mobile optimization | Begin in 1–2; verify comprehensively during production hardening |
 
 ## Content gates
 
-The supplied identity and skill list are usable as attributed profile inputs. Case study topics, personal contribution, technical decisions, outcomes, screenshot rights, GitHub and LinkedIn URLs, resume file, and contact destination remain unverified. These do not block the documentation phase. They do block publication of corresponding claims or assets. See [CONTENT_SOURCE.md](CONTENT_SOURCE.md).
+The supplied identity and skill list are usable as attributed profile inputs. GitHub and LinkedIn URLs were supplied in Phase 11. Case study topics, personal contribution, technical decisions, outcomes, screenshot rights, resume file, and contact destination remain unverified. These do not block the documentation phase. They do block publication of corresponding claims or assets. See [CONTENT_SOURCE.md](CONTENT_SOURCE.md).
 
 ## Phase completion checklist
 

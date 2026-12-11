@@ -88,9 +88,12 @@ test('mobile navigation, dialog, search and keyboard focus', async ({ page }) =>
   ).not.toBeVisible();
   await expect(about).toBeFocused();
 
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('button', { name: 'What does synthetic data mean?' })).toBeFocused();
+  const syntheticHelp = page.getByRole('button', { name: 'What does synthetic data mean?' });
+  for (let step = 0; step < 5; step += 1) {
+    if (await syntheticHelp.evaluate((element) => element === document.activeElement)) break;
+    await page.keyboard.press('Tab');
+  }
+  await expect(syntheticHelp).toBeFocused();
   await expect(page.getByRole('tooltip')).toBeVisible();
   await page.getByRole('searchbox', { name: 'Find a module' }).fill('nothing matches');
   await expect(page.getByRole('heading', { name: 'No modules match' })).toBeVisible();

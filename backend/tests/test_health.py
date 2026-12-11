@@ -69,7 +69,11 @@ def test_comma_separated_cors_origins_from_environment(monkeypatch) -> None:
 
 def test_production_rejects_insecure_origins() -> None:
     try:
-        Settings(app_env="production", database_url="postgresql+psycopg://user:secret@db/app", cors_origins=["http://example.com"])
+        Settings(
+            app_env="production",
+            database_url="postgresql+psycopg://user:secret@db/app",
+            cors_origins=["http://example.com"],
+        )
     except ValueError as exc:
         assert "HTTPS" in str(exc)
     else:

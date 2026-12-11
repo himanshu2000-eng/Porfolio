@@ -1,6 +1,6 @@
 # Himanshu Gondaliya — engineering portfolio
 
-Angular and FastAPI portfolio for Himanshu Gondaliya, a Python Backend & Product Engineer. The professional homepage is at `/`; Phase 4 adds three review-gated case study pages at `/work`. `/lab` remains an Engineering Lab layout. Detailed case study evidence, approved screenshots and interactive engineering demonstrations remain pending their respective source material and future requests. 
+Angular and FastAPI portfolio for Himanshu Gondaliya, a Python Backend & Product Engineer. The public pages are statically prerendered; interactive accounting, WebSocket, API and AI demonstrations run through isolated portfolio APIs. Professional case study narratives, actual project architecture and screenshots remain evidence-gated. Resume and contact delivery remain unavailable until approved inputs are supplied.
 
 ## Requirements
 
@@ -8,7 +8,7 @@ Angular and FastAPI portfolio for Himanshu Gondaliya, a Python Backend & Product
 - Python 3.13 and [uv](https://docs.astral.sh/uv/) for the FastAPI backend.
 - Docker Compose for the PostgreSQL development database or the full development stack.
 
-The selected versions are recorded in [the Phase 1 report](docs/reports/PHASE_01_IMPLEMENTATION_REPORT.md). Dependencies are locked in `frontend/package-lock.json` and `backend/uv.lock`. The [Phase 2 report](docs/reports/PHASE_02_IMPLEMENTATION_REPORT.md) records the design work; the [Phase 3 report](docs/reports/PHASE_03_IMPLEMENTATION_REPORT.md) records the homepage; the [Phase 4 report](docs/reports/PHASE_04_IMPLEMENTATION_REPORT.md) records the case study presentation and evidence limits.
+The original selected versions are recorded in [the Phase 1 report](docs/reports/PHASE_01_IMPLEMENTATION_REPORT.md); the [final audit](docs/reports/FINAL_PRODUCTION_READINESS_AUDIT.md) records current verification and remaining release gates. Dependencies are locked in `frontend/package-lock.json` and `backend/uv.lock`.
 
 ## Local development: separate processes
 
@@ -84,7 +84,7 @@ The real database integration test runs when `INTEGRATION_DATABASE=1` and `DATAB
 
 ## Production configuration
 
-`infra/compose.prod.yaml` is a production build foundation, not a deployment. Provide `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, a full `DATABASE_URL` using host `db`, and comma-separated HTTPS `CORS_ORIGINS` through a private environment file. The frontend Nginx container binds to `127.0.0.1:8080` by default, intended for an external TLS reverse proxy. Deployment, secret management, monitoring, and release checks remain Phase 6 work.
+`infra/compose.prod.yaml` is a production build configuration, not a verified deployment. Provide private database credentials, an HTTPS `CORS_ORIGINS` entry and an approved `PUBLIC_SITE_URL` before building for a public domain. The frontend Nginx container binds to `127.0.0.1:8080` by default for an external TLS reverse proxy. Follow the [production runbook](docs/PRODUCTION_RUNBOOK.md) for migration, backup, monitoring and rollback. The [final audit](docs/reports/FINAL_PRODUCTION_READINESS_AUDIT.md) lists release blockers and test evidence.
 
 ## Repository map
 

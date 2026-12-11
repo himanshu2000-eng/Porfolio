@@ -130,8 +130,8 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
                     >Open accounting demo <span aria-hidden="true">↗</span></a
                   >
                 } @else {
-                  <a appButton variant="outline" routerLink="/lab"
-                    >View lab plan <span aria-hidden="true">↗</span></a
+                  <a appButton variant="outline" routerLink="/lab/realtime"
+                    >Open real-time demo <span aria-hidden="true">↗</span></a
                   >
                 }
               </div>

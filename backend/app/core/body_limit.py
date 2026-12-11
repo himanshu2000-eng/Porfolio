@@ -1,18 +1,26 @@
-"""Small request-body ceiling for the public accounting demonstration."""
+"""Small request-body ceiling for public demonstration POST routes."""
 
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 MAX_ACCOUNTING_BODY = 4096
 
 
-class AccountingBodyLimit:
+class DemoBodyLimit:
     def __init__(self, app: ASGIApp) -> None:
         self.app = app
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if (
             scope["type"] != "http"
-            or not scope.get("path", "").startswith("/api/v1/accounting/")
+            or not scope.get("path", "").startswith(
+                (
+                    "/api/v1/accounting/",
+                    "/api/v1/playground/",
+                    "/api/v1/assistant/",
+                    "/api/v1/agent/",
+                    "/api/v1/contact/",
+                )
+            )
             or scope.get("method") != "POST"
         ):
             await self.app(scope, receive, send)

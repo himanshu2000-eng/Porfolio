@@ -22,6 +22,18 @@ services:
       DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
       CORS_ORIGINS: ${CORS_ORIGINS:?Set CORS_ORIGINS}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_CHAT_MODEL: ${AI_CHAT_MODEL:-}
+      AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-}
+      RAG_CHUNK_CHARS: ${RAG_CHUNK_CHARS:-700}
+      RAG_CHUNK_OVERLAP: ${RAG_CHUNK_OVERLAP:-100}
+      CONTACT_SMTP_HOST: ${CONTACT_SMTP_HOST:-}
+      CONTACT_SMTP_PORT: ${CONTACT_SMTP_PORT:-465}
+      CONTACT_SMTP_USER: ${CONTACT_SMTP_USER:-}
+      CONTACT_SMTP_PASSWORD: ${CONTACT_SMTP_PASSWORD:-}
+      CONTACT_FROM_EMAIL: ${CONTACT_FROM_EMAIL:-}
+      CONTACT_TO_EMAIL: ${CONTACT_TO_EMAIL:-}
     depends_on:
       db:
         condition: service_healthy
@@ -36,6 +48,10 @@ services:
       context: ..
       dockerfile: frontend/Dockerfile
       target: production
+      args:
+        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-}
+    environment:
+      TRUSTED_PROXY_IP: ${TRUSTED_PROXY_IP:?Set the source IP seen by inner Nginx for the TLS proxy}
     depends_on:
       api:
         condition: service_healthy

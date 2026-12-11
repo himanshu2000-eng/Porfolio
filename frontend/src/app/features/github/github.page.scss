@@ -1,0 +1,120 @@
+:host {
+  display: block;
+}
+.github {
+  padding-block: 2.5rem 6rem;
+}
+.github a:not(.ui-button) {
+  color: var(--color-accent);
+}
+.github__hero {
+  max-width: 900px;
+  margin-block: 2.7rem 3.5rem;
+}
+.github__hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  margin: 0.8rem 0 1.2rem;
+}
+.github__hero h1 span {
+  color: var(--color-accent);
+}
+.github__hero p:not(.eyebrow) {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+.github__hero a {
+  margin-top: 1rem;
+}
+.github__state {
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  line-height: 1.6;
+}
+.github__section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  margin: 2.5rem 0 1rem;
+}
+.github__section-heading h2 {
+  margin: 0.3rem 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.github__section-heading > p,
+.github__foot {
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.github__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.github__card,
+.github__list li {
+  min-width: 0;
+  padding: 1.3rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.github__card h3 {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.github__card > p:not(.eyebrow),
+.github__list p {
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+.github__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+.github__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.github__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.github__list a {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.github__list p {
+  margin-bottom: 0;
+}
+.github__foot {
+  margin: 1.5rem 0 2rem;
+}
+@media (max-width: 850px) {
+  .github__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .github__grid {
+    grid-template-columns: 1fr;
+  }
+  .github__section-heading,
+  .github__list li {
+    display: block;
+  }
+  .github__list .github__meta {
+    margin-top: 1rem;
+  }
+}

@@ -7,6 +7,7 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
 import { ProjectCardComponent } from '../../shared/ui/project-card.component';
 import { portfolioContent } from '../../content/portfolio-content';
 import { caseStudies } from '../../content/case-studies';
+import { professionalLinks } from '../../content/professional-links';
 
 @Component({
   selector: 'app-home-page',
@@ -32,6 +33,14 @@ import { caseStudies } from '../../content/case-studies';
             <a appButton href="#work">Explore My Work <span aria-hidden="true">↗</span></a>
             <a appButton variant="outline" routerLink="/lab">Engineering Lab</a>
             @if (content.resumeUrl; as resumeUrl) {
+              <a
+                appButton
+                variant="outline"
+                [href]="resumeUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View Resume</a
+              >
               <a appButton variant="outline" [href]="resumeUrl" download>Download Resume</a>
             } @else {
               <button appButton variant="outline" type="button" (click)="resumeNotice.set(true)">
@@ -48,6 +57,10 @@ import { caseStudies } from '../../content/case-studies';
           <p class="hero__micro">
             {{ content.experienceYears }} years of experience · {{ content.currentRole }} at
             {{ content.currentCompany }}
+          </p>
+          <p class="hero__micro">
+            <a [href]="links.github" target="_blank" rel="noopener noreferrer">GitHub ↗</a> ·
+            <a [href]="links.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </p>
         </div>
 
@@ -233,6 +246,9 @@ import { caseStudies } from '../../content/case-studies';
         <a class="work-index-link" routerLink="/work"
           >Browse all case studies <span aria-hidden="true">↗</span></a
         >
+        <a class="work-index-link" routerLink="/github"
+          >Explore public repositories <span aria-hidden="true">↗</span></a
+        >
       </section>
 
       <section class="lab-callout container" aria-labelledby="lab-callout-title">
@@ -241,8 +257,8 @@ import { caseStudies } from '../../content/case-studies';
           <p class="eyebrow">05 / ENGINEERING LAB</p>
           <h2 id="lab-callout-title">See the thinking in action.</h2>
           <p>
-            A dedicated space for synthetic, interactive engineering demonstrations. The lab
-            interface is ready; the demonstrations arrive in later phases.
+            A dedicated space for synthetic, interactive engineering demonstrations across
+            accounting, real-time communication, APIs and AI systems.
           </p>
         </div>
         <a appButton routerLink="/lab">Explore the lab <span aria-hidden="true">↗</span></a>
@@ -251,10 +267,12 @@ import { caseStudies } from '../../content/case-studies';
         <p class="eyebrow">06 / CONTACT</p>
         <h2 id="contact-title">Let's discuss the engineering work.</h2>
         <p>
-          Contact details are being prepared for publication. This section will provide a direct way
-          to connect once the destination is approved.
+          Explore the public work or use the verified professional profiles. A contact form is
+          available when an approved email delivery destination is configured.
         </p>
-        <p class="contact-callout__note">Contact destination pending owner review.</p>
+        <a appButton routerLink="/connect"
+          >Contact about a role <span aria-hidden="true">↗</span></a
+        >
       </section>
     </main>
   `,
@@ -264,5 +282,6 @@ import { caseStudies } from '../../content/case-studies';
 export class HomePage {
   readonly content = portfolioContent;
   readonly studies = caseStudies;
+  readonly links = professionalLinks;
   readonly resumeNotice = signal(false);
 }

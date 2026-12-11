@@ -174,7 +174,7 @@ export const caseStudies: readonly CaseStudy[] = [
       },
     ],
     stack: ['WebSocket · supplied topic', 'WebRTC · supplied topic'],
-    relatedDemo: 'Real-time channel · planned portfolio demo with synthetic data',
+    relatedDemo: 'Real-time channel · portfolio demo with synthetic data',
   },
   {
     slug: 'cloakroom-flutter-mobile',
@@ -249,7 +249,7 @@ export const caseStudies: readonly CaseStudy[] = [
       'WebSocket · supplied topic',
       'WebRTC · supplied topic',
     ],
-    relatedDemo: 'Real-time channel · planned portfolio demo with synthetic data',
+    relatedDemo: 'Real-time channel · portfolio demo with synthetic data',
   },
 ];
 

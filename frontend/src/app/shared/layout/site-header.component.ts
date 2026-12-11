@@ -33,10 +33,18 @@ import { portfolioContent } from '../../content/portfolio-content';
           <a routerLink="/" fragment="skills">Skills</a>
           <a routerLink="/work" routerLinkActive="is-active">Work</a>
           <a routerLink="/lab" routerLinkActive="is-active">Engineering Lab</a>
+          <a routerLink="/github" routerLinkActive="is-active">GitHub</a>
+          <a routerLink="/connect" routerLinkActive="is-active">Contact</a>
         </nav>
 
-        <a appButton variant="outline" size="small" class="site-header__action" routerLink="/lab">
-          Explore the lab <span aria-hidden="true">↗</span>
+        <a
+          appButton
+          variant="outline"
+          size="small"
+          class="site-header__action"
+          routerLink="/connect"
+        >
+          Let's connect <span aria-hidden="true">↗</span>
         </a>
 
         <button
@@ -67,6 +75,8 @@ import { portfolioContent } from '../../content/portfolio-content';
         <a routerLink="/lab" (click)="closeMenu()"
           >Engineering Lab <span aria-hidden="true">↗</span></a
         >
+        <a routerLink="/github" (click)="closeMenu()">GitHub <span aria-hidden="true">↗</span></a>
+        <a routerLink="/connect" (click)="closeMenu()">Contact <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
   `,

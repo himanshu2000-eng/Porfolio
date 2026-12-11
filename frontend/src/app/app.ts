@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { RouteSeoService } from './core/seo/route-seo.service';
 import { SiteFooterComponent } from './shared/layout/site-footer.component';
 import { SiteHeaderComponent } from './shared/layout/site-header.component';
 
@@ -8,4 +9,6 @@ import { SiteHeaderComponent } from './shared/layout/site-header.component';
   selector: 'app-root',
   templateUrl: './app.html',
 })
-export class App {}
+export class App {
+  private readonly seo = inject(RouteSeoService);
+}

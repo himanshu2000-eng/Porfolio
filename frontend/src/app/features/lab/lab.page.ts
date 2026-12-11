@@ -39,8 +39,9 @@ interface LabModule {
           <p class="eyebrow">ENGINEERING LAB / SYNTHETIC DEMONSTRATIONS</p>
           <h1>Systems you can<br /><span>explore.</span></h1>
           <p>
-            Explore a working accounting demonstration and previews of future modules. All
-            demonstrated data is synthetic and separate from professional systems.
+            Explore working accounting, real-time, API, retrieval and agent demonstrations.
+            Demonstrations use synthetic or approved public content and are separate from
+            professional systems.
           </p>
           <div class="lab-hero__actions">
             <button appButton type="button" (click)="aboutDialog.open()">
@@ -95,7 +96,21 @@ interface LabModule {
                   <p>{{ module.description }}</p>
                 </div>
                 @if (module.route) {
-                  <a appButton routerLink="/lab/accounting">Open accounting demo</a>
+                  <a appButton [routerLink]="module.route"
+                    >Open
+                    {{
+                      module.number === '01'
+                        ? 'accounting'
+                        : module.number === '02'
+                          ? 'real-time'
+                          : module.number === '03'
+                            ? 'API'
+                            : module.number === '06'
+                              ? 'agent'
+                              : 'assistant'
+                    }}
+                    demo</a
+                  >
                 } @else {
                   <span class="lab-module__status">Planned for a later phase</span>
                 }
@@ -118,7 +133,7 @@ interface LabModule {
           </div>
           <p>
             The health endpoint is implemented in Phase 1. The request and response below are an
-            example, not a live playground.
+            example; the API playground above can execute it live.
           </p>
         </div>
         <div class="foundation-grid">
@@ -163,8 +178,8 @@ interface LabModule {
 
     <app-dialog #aboutDialog title="A lab for clear demonstrations">
       <p>
-        The accounting demonstration is implemented with synthetic data and temporary isolated
-        sessions. Other modules remain planned.
+        The accounting, real-time, API, retrieval and agent demonstrations use synthetic or approved
+        data and bounded endpoints.
       </p>
       <p>
         Each demo will explain what is simulated and what was verified before it is presented as
@@ -189,31 +204,36 @@ export class LabPage {
     {
       number: '02',
       title: 'Real-time channel',
-      description: 'Inspect a WebSocket exchange with synthetic events.',
+      description: 'Send sample messages across two live WebSocket clients.',
+      route: '/lab/realtime',
       symbol: '↝',
     },
     {
       number: '03',
       title: 'API playground',
-      description: 'Send sample requests to allowlisted demo endpoints.',
+      description: 'Execute real requests against allowlisted demo endpoints.',
+      route: '/lab/api',
       symbol: '{ }',
     },
     {
       number: '04',
       title: 'RAG explorer',
-      description: 'Ask questions over an approved, curated corpus.',
+      description: 'Ask about the portfolio and inspect approved source matches.',
+      route: '/lab/assistant',
       symbol: '⌁',
     },
     {
       number: '05',
       title: 'Portfolio assistant',
       description: 'Explore answers grounded in approved portfolio content.',
+      route: '/lab/assistant',
       symbol: '✳',
     },
     {
       number: '06',
       title: 'Agent tools',
       description: 'See bounded, allowlisted tool calls over synthetic tasks.',
+      route: '/lab/agent',
       symbol: '◇',
     },
   ];

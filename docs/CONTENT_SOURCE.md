@@ -21,9 +21,9 @@ This ledger distinguishes user-provided facts from unverified details. A fact be
 | Three professional case studies | Problems, constraints, personal role, technical decisions, outcomes, and permission to publish the detailed narratives | Project names and topic lists supplied in Phase 4; narrative evidence and publication approval not supplied |
 | Project screenshots | Owner-approved files and rights, with sensitive data removed | Not supplied |
 | Architecture details from professional work | Owner-approved, sanitized descriptions | Not supplied |
-| GitHub profile/repositories | Exact URLs and permission to feature specific repositories | Not supplied |
-| LinkedIn profile | Exact URL | Not supplied |
-| Resume | Approved, current PDF and download filename | Not supplied |
+| GitHub profile/repositories | Exact URL and permission to show public API metadata | `https://github.com/himanshu2000-eng` supplied in Phase 11; public repositories only, automatic recent selection clearly labeled |
+| LinkedIn profile | Exact URL | `https://in.linkedin.com/in/himanshu-gondaliya-b11ba335a` supplied in Phase 11; direct link only |
+| Resume | Approved, current versioned PDF and download filename | Owner said a PDF and version label will be supplied; file not yet received |
 | Contact destination | Approved email or service destination and privacy copy | Not supplied |
 | Portrait, logo, company marks | Files and usage rights, if desired | Not supplied |
 | Project outcomes or metrics | Verifiable, publishable source and precise attribution | Not supplied |
@@ -59,7 +59,7 @@ The owner supplied these project titles and topic lists in the Phase 4 request. 
 | Cloakroom Communication Platform | Workspace-based architecture; direct and group messaging; channel permissions; WebSocket communication; delivery and read receipts; active and away presence; WebRTC calling; screen sharing and recording; real-time synchronization | Same evidence fields, including approved media and permission details |
 | Cloakroom Flutter Mobile | Flutter architecture; REST API integration; WebSocket lifecycle; cross-platform interface; WebRTC integration; push notifications; mobile resource management; automated testing and release hardening | Same evidence fields, including actual test/release practices and mobile assets |
 
-The three pages in `frontend/src/app/features/case-studies/` present all supplied topics as a review inventory. Every unsourced narrative section is visibly marked **Verified detail pending**. The technology lists include only technology names explicitly provided by the owner; their exact roles and versions need review. No company or client screenshots, code, measurements, system topology or project-specific security claims were added. A related Engineering Lab link points to a planned, separate synthetic portfolio demo, not to the professional project.
+The three pages in `frontend/src/app/features/case-studies/` present all supplied topics as a review inventory. Every unsourced narrative section is visibly marked **Verified detail pending**. The technology lists include only technology names explicitly provided by the owner; their exact roles and versions need review. No company or client screenshots, code, measurements, system topology or project-specific security claims were added. Related Engineering Lab links now point to separate, synthetic portfolio demos, not to the professional projects.
 
 ## Phase 5 architecture and screenshot boundary
 
@@ -70,3 +70,29 @@ No approved project screenshot files or publication rights were available when P
 ## Phase 6 synthetic accounting content
 
 The accounting simulator uses invented counterparties (`Demo Customer A/B` and `Sample Vendor A/B`) and predefined synthetic amounts. The chart of accounts, journal examples, scenarios and explanatory copy are educational model choices, not descriptions of Fuel Station ERP implementation. The case study links to the separate demo with an explicit synthetic-data label. No proprietary code, records, customer names or accounting outcomes were incorporated.
+
+## Phase 7 synthetic real-time content
+
+All message text is selected from four invented, fixed phrases. The dual-client room, protocol events, receipt behavior, presence and latency measurements are part of a standalone educational portfolio demonstration. They are not evidence of Cloakroom's implementation, infrastructure, service guarantees or individual contribution. The Cloakroom case study pages link to this separate demo with a synthetic-data label. No production endpoint, code, user message, customer detail or third-party asset was added.
+
+## Phase 8 synthetic API content
+
+The API item labels, validation payloads and error examples are invented for this portfolio. Accounting examples use the separate synthetic Phase 6 ledger and its fixed demo counterparties. The endpoint catalog and generated OpenAPI document describe portfolio-owned demonstration routes only. They are not an inventory or documentation of any professional or customer API, nor evidence that these exact implementations were used in the named case studies. No customer record, private hostname, credential or production API path was added.
+
+## Phase 9 AI retrieval corpus
+
+`backend/app/rag/corpus.py` is the only ingestion source. It includes the owner-supplied profile and skill facts, clearly limited case study evidence status and conceptual diagram status, and descriptions of this portfolio's own synthetic labs. Case study names, detailed professional narratives, achievements, outcomes, actual architecture and resume text are excluded because publication approval or source files are unavailable. The corpus explicitly says those details are not verified. Updating it requires content review and a new corpus version before operator-run re-ingestion. User questions and provider responses are not stored in the vector table.
+
+## Phase 10 agent tool content
+
+The profile and skills tools use the owner-supplied public facts already in this ledger. Project tools return generic draft labels and evidence status; they do not republish case study names, topic inventories or unsupported implementation claims. Knowledge search uses only the Phase 9 curated corpus. Invoice totals and journal entries are fresh synthetic educational calculations, not records from a professional system. At the end of Phase 10, the GitHub tool returned unavailable because no exact approved URL had been supplied. Phase 11 connected it to a sanitized public-repository cache after the owner supplied the URL. Manual tool examples are labeled as manual execution, never as provider-selected AI behavior.
+
+## Phase 11 professional links and assets
+
+The owner explicitly supplied the exact GitHub and LinkedIn profile URLs above. The GitHub page uses only the public user-repository API, filters out private/foreign records and labels the three most recently updated public repositories as an automatic feature selection. Repository descriptions, languages and update dates come from that API; no contributions, activity metrics or employment claims are inferred. The LinkedIn link is direct; no profile scraping or API use occurs. The Phase 10 public GitHub summary tool now reads the same sanitized cache, replacing its prior unavailable state.
+
+The resume remains gated until the promised PDF and version label are received, reviewed for unnecessary personal information and added as a versioned public asset. Contact email, SMTP provider settings and an approved recipient have not yet been supplied. The contact form is therefore visibly unavailable for delivery. No contact address, resume file or invented professional detail is published in this phase.
+
+## Phase 12 publication and SEO gate
+
+The owner confirmed that the public domain is undecided. The default build therefore omits canonical URLs, Open Graph URLs and a sitemap; the build generator enables them only for an approved HTTPS origin. Owner-named professional case study drafts remain accessible for local review but emit `noindex,follow` and are excluded from a configured sitemap because detailed publication permission and evidence are still missing. The structured Person data contains only the approved name, title and the two owner-supplied public profile URLs. No resume, contact destination, case study outcome, customer detail or third-party asset was added in this audit.

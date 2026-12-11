@@ -13,22 +13,26 @@ Updated: 2026-12-11 (Asia/Calcutta)
 | 4 — Professional engineering case studies | Presentation implemented; source-gated narrative incomplete | Three owner-named project routes, topic inventories, review sections, filtering; frontend lint/typecheck/build, 5 unit tests and 15 Chromium tests passed. Detailed contributions, approved screenshots and actual architecture remain unavailable. See Phase 4 report. |
 | 5 — Interactive system architecture | Conceptual visualization implemented; actual topology and screenshots source-gated | Six labeled conceptual diagrams, selection/zoom/reset, text alternatives, legend and gallery shell; frontend lint/typecheck/build, 5 unit tests and 19 Chromium tests passed. See Phase 5 report. |
 | 6 — Interactive accounting engine simulator | Implemented; local checks passed | Synthetic Decimal ledger and bounded isolated sessions; backend 14 tests passed (1 database test skipped), frontend lint/typecheck/build, 5 unit tests and 21 Chromium tests passed. See Phase 6 report. |
-| Later — Remaining engineering lab | Not started | WebSocket and API playground await explicit phase request |
-| Later — AI lab | Not started | Awaiting explicit phase request |
-| Later — Production hardening | Not started | Awaiting explicit phase request and contact/deployment decisions |
+| 7 — Real-time WebSocket engineering lab | Implemented; local checks passed | Isolated two-client WebSocket room; backend 21 tests passed (1 database test skipped), frontend lint/typecheck/build, 5 unit tests and 23 Chromium tests passed. See Phase 7 report. |
+| 8 — Interactive FastAPI playground | Implemented; local checks passed | Fixed-catalog live API client, synthetic pagination and validation, curated OpenAPI and isolated accounting examples; backend 26 tests passed (1 database test skipped), frontend lint/typecheck/build, 5 unit tests and 26 Chromium tests passed. See Phase 8 report. |
+| 9 — RAG and AI portfolio assistant | Implemented; offline and mocked-provider checks passed, live provider/storage unverified | Curated corpus, normalization/chunking, pgvector migration and operator ingestion, provider interfaces, extractive grounding, offline retrieval and UI; backend 32 tests passed (1 database test skipped), frontend lint/typecheck/build, 5 unit tests and 29 Chromium tests passed. See Phase 9 report. |
+| 10 — AI agent tool-calling playground | Implemented; manual and mocked-provider checks passed, live provider unverified | Eight validated tools, bounded structured selection, observable traces and grounded summaries; backend 39 tests passed (1 database test skipped), frontend lint/typecheck/build, 5 unit tests and 32 Chromium tests passed. See Phase 10 report. |
+| 11 — Professional integrations | Implemented with source-gated resume and delivery | Owner-supplied GitHub and LinkedIn links, cached public repositories, recruiter path and validated contact delivery adapter. Resume PDF/version and contact recipient/provider settings are pending. See Phase 11 report. |
+| 12 — Final production readiness and release audit | Local audit implemented; public release not approved or verified | Static prerendering of 13 routes, route metadata, gated canonical/sitemap generator, security and CI fixes, deployment runbook, dependency audits and local browser/Lighthouse checks. See final audit. |
 
 ## Feature status
 
-Phases 1–6 provide a standalone Angular application with lazy home, case study and lab routes, responsive navigation, a reusable design system, centrally configured professional profile content, eight interactive skill categories, typed API access, a FastAPI health/readiness API, PostgreSQL engine and Alembic baseline, Docker/Nginx configuration, CI, and tests. The three professional project pages show owner-supplied topic scopes and six explicitly conceptual interactive diagrams while marking unsourced engineering narratives, actual topology and screenshots pending. The resume file and contact destination are absent and have visible fallback states. The engineering lab now includes a synthetic accounting simulator. WebSocket, API playground and AI demonstrations remain **not implemented**. The production deployment configuration remains unverified and has not been deployed.
+Phases 1–12 provide a statically prerendered Angular application with lazy interactive routes, responsive navigation, a reusable design system, centrally configured professional profile content, eight interactive skill categories, typed API access, a FastAPI health/readiness API, PostgreSQL engine and Alembic migrations, Docker/Nginx configuration, CI, and tests. The three professional project pages show owner-supplied topic scopes and six explicitly conceptual interactive diagrams while marking unsourced engineering narratives, actual topology and screenshots pending. The engineering lab includes synthetic accounting and real-time WebSocket simulators, a fixed-catalog API playground, an approved-content retrieval assistant and a bounded tool-calling playground. Direct GitHub and LinkedIn links, a cached public-repository page and a recruiter contact path are available. Resume and live delivery remain gated. The Phase 12 runbook, metadata and security controls are prepared locally; a public deployment, TLS chain and Docker runtime remain unverified.
 
 ## Open inputs and decisions
 
 - Case study business problems, personal roles, actual architecture, engineering decisions, security/testing practices, lessons and publication permission.
 - Approved screenshots and sanitized architecture details.
-- Verified GitHub and LinkedIn URLs, approved resume, and contact destination.
-- Hosting, AI provider, and contact delivery choices, to be decided in their relevant phases.
-- Docker image build and Compose runtime checks require a Docker-capable environment; this machine does not have Docker installed.
+- Approved versioned resume PDF and label (owner said these will be supplied), and an approved contact recipient and SMTP configuration.
+- An approved HTTPS public domain for canonical URLs and the sitemap; the owner confirmed the domain is undecided.
+- Hosting and AI provider choices remain unconfigured; live AI/provider paths are unverified.
+- Docker image build and Compose runtime checks require a Docker-capable environment. The Docker CLI exists locally, but access to the daemon was denied.
 
 ## Next authorized action
 
-Phase 6 was explicitly requested and its synthetic accounting simulator is implemented. Actual project topology and screenshots remain approval-gated. Begin another phase only after the user explicitly requests it.
+Phase 12 was explicitly requested. Its release audit and preparation work are recorded in `docs/reports/FINAL_PRODUCTION_READINESS_AUDIT.md` and `docs/PRODUCTION_RUNBOOK.md`. Public release remains blocked by source/asset approvals, the undecided domain and incomplete container/TLS/live-provider verification. No deployment was performed.

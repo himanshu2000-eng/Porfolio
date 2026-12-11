@@ -71,7 +71,7 @@ The hero gives the supplied professional headline priority, with four actions th
 
 ## Phase 4 case study presentation
 
-The case study index reuses project cards and adds pressed-state domain filters with an announced result count. Detail pages use a large project heading, a visible evidence-status note, a desktop table of contents and a single-column mobile reading order. Supplied topics appear in a compact inventory. Unsourced narrative sections share a distinct pending-evidence panel; the screenshot area explicitly states that no approved images are available. The related demo panel labels its destination as a separate, planned synthetic portfolio experience.
+The case study index reuses project cards and adds pressed-state domain filters with an announced result count. Detail pages use a large project heading, a visible evidence-status note, a desktop table of contents and a single-column mobile reading order. Supplied topics appear in a compact inventory. Unsourced narrative sections share a distinct pending-evidence panel; the screenshot area explicitly states that no approved images are available. The related demo panel labels its destination as a separate synthetic portfolio experience.
 
 ## Phase 5 diagram interaction
 
@@ -80,3 +80,27 @@ Diagram nodes use native buttons with pressed state and visible focus. The scrol
 ## Phase 6 accounting interface
 
 The accounting page uses semantic forms and labeled inputs, document, journal, chart of accounts, trial-balance and profit-and-loss tables with captions and column or row headers. Long tables scroll inside their own viewport on mobile. Request failures are announced with an alert; busy state is announced with a status message and disables mutation controls. The synthetic-data and educational limits are visible before the forms.
+
+## Phase 7 real-time interface
+
+The real-time page presents two semantic client regions side by side on wide screens and stacked on narrow screens. Each has visible connection and health state, labeled synthetic-message selection, send/typing/disconnect/reconnect controls, message state and an explicit read action. A bounded event log displays outgoing and incoming JSON payloads as text. The measurement explanation distinguishes observed browser timing from the deliberate local disconnect. Status and typing updates use short text labels; controls use native buttons and selects.
+
+## Phase 8 API playground interface
+
+The API page pairs a fixed endpoint explorer and labeled request editors with response panels. Native select and textarea controls support keyboard use; status and error text describe outcomes without relying on color. The response displays HTTP status, browser-measured elapsed time, headers and formatted body. Presets explain the expected operation, while the accounting guide orders the session and document calls. On narrow screens the panels stack and long code content scrolls within its panel. The cURL control copies the currently selected request with a local cookie jar for the accounting examples.
+
+## Phase 9 assistant interface
+
+The assistant page uses one labeled question field, preset buttons, and keyboard-operable retrieval and event-stream controls. A persistent mode notice distinguishes live grounded generation from offline keyword examples. The response area names refusals and unavailable states in text. The inspection disclosure shows linked source titles, excerpts, score type, score interpretation and retrieval duration. The two columns stack on narrow screens; excerpts wrap without page overflow. No private prompt or hidden reasoning is displayed.
+
+## Phase 10 agent trace interface
+
+The agent page separates manual tool inspection from provider-selected execution with explicit radio labels and a persistent availability notice. The tool picker displays the validated input schema and editable JSON arguments. The result panel lists observable tool names, statuses, sanitized arguments, structured results, per-call duration and the final grounded summary. Native controls have labels and keyboard access; long JSON scrolls within panels, and the columns stack on mobile. The UI never shows hidden prompts or private reasoning.
+
+## Phase 11 recruiter paths
+
+The header and footer expose GitHub and contact routes. The homepage adds direct approved GitHub and LinkedIn links, a public-repository path near the work section and a clear recruiter call to action. `/github` groups an automatically selected recent trio and the full returned public list, showing descriptions, language and update date with a visible stale/unavailable state. `/connect` separates verified professional links and resume availability from a labeled contact form, privacy copy and delivery status. Both pages use the shared dark tokens, semantic headings, keyboard-friendly links and controls, and stacked mobile layouts. Resume view/download actions appear only after an approved versioned file is configured.
+
+## Phase 12 visual and metadata review
+
+The production build prerenders route text, headings and metadata while keeping Angular feature chunks lazy. Desktop, tablet and mobile browser captures review the current home Bento grid, Engineering Lab layout and narrow architecture view. Existing keyboard, mobile menu, diagram zoom/text alternative and reduced-motion checks remain part of the full browser suite. The interface has no raster images to compress or resize; the only shipped image is a small SVG favicon. Case study drafts remain visibly evidence-gated and marked `noindex` until publication approval.

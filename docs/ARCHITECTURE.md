@@ -1,13 +1,13 @@
 # Proposed architecture
 
-The diagram is the target architecture. Phase 1 implements the Angular shell, FastAPI API, PostgreSQL connection and migration foundation, Nginx/Compose configuration, and CI. Phase 2 adds the UI system and lazy-loaded home and lab pages. Phase 3 adds the sourced homepage/profile presentation and typed, central content configuration. Phase 4 adds the case study index and detail presentation. WebSocket, AI, contact delivery, and feature persistence remain planned.
+The diagram is the target architecture. Phases 1–4 establish the Angular shell, FastAPI API, PostgreSQL foundation, UI system, sourced profile and case study presentation. Phases 5–10 add conceptual diagrams and separate synthetic accounting, WebSocket, API, retrieval and agent demonstrations. Phase 11 adds a public GitHub cache and a source-gated contact adapter. The Phase 12 release audit adds static prerendering and operational checks; production deployment remains unverified.
 
 ## Phase 4 case study boundary
 
 - `frontend/src/app/content/case-studies.ts` is the typed source for the three owner-named project scopes, topic lists, review prompts, explicitly supplied technology names and related demo labels.
 - `/work` is a lazy-loaded index with local category filtering. `/work/:slug` is a lazy-loaded detail route with a safe unknown-slug state. The existing homepage cards link to these routes.
 - Detail pages display supplied topics separately from eight evidence-gated narrative sections. They do not infer an actual system topology from the topic list. The architecture section records what sanitized information is required before a diagram can be published.
-- There are no professional project API calls, new backend endpoints, real project data, repository integrations or image assets in this phase. The related Engineering Lab link opens a separate planned synthetic demo layout.
+- There are no professional project API calls, new backend endpoints, real project data, repository integrations or image assets in this phase. The related Engineering Lab links now open separate synthetic demos.
 
 ## Phase 3 content boundary
 
@@ -99,3 +99,41 @@ These views are editorial concepts derived from the supplied topic lists and the
 `backend/app/api/accounting.py` exposes bounded operations under `/api/v1/accounting`. Each visitor receives an opaque, HttpOnly, SameSite cookie. Only its hash is used as a store key. The in-memory ledger expires 30 minutes after creation, with a 200-session cap. The API has per-session and session-creation limits, a 4 KiB request-body limit, fixed synthetic counterparties and maximum document/payment counts. The Angular `/lab/accounting` route uses the same-origin API proxy and displays server results plus the last request/response. It never calculates authoritative balances. No database tables, professional system integration or external provider calls were added.
 
 The in-memory store is process-local. A deployment with multiple API workers or replicas would need a shared, expiring session store before this demo could be relied upon across workers. Server restarts clear all demo sessions.
+
+## Phase 7 real-time demonstration
+
+`backend/app/api/realtime.py` owns a separate, process-local WebSocket room store under `/api/v1/realtime`. A same-origin POST creates or resumes an opaque cookie session. Two named virtual clients (`a` and `b`) connect through distinct WebSockets to that room. The cookie is scoped to the realtime API; its hash indexes the room. The room owns message IDs, last 50 messages, delivered/read state, peer presence and fixed expiry. Duplicate client nonces return the original message ID without rebroadcasting. Receiver acknowledgements update server state and broadcast receipts. A reconnecting client receives the bounded room snapshot and acknowledges pending delivery.
+
+The Angular `/lab/realtime` page owns two WebSocket objects, each with independent connection controls and timing maps. It sends fixed synthetic message templates, typing events, delivered/read acknowledgements and periodic ping payloads. Browser `performance.now()` measures ping→pong and message→server echo elapsed time. The page does not invent transport events or calculate receipt state independently. Development and Nginx proxies forward the WebSocket upgrade under the same-origin `/api/v1/realtime/ws/` path.
+
+The store is in memory and process-local. Server restarts clear rooms. Multi-worker or multi-replica use requires a shared room/event broker and shared limits; no production delivery guarantee is claimed.
+
+## Phase 8 API playground
+
+`frontend/src/app/features/api-playground/api-catalog.ts` is the fixed method and path catalog. `/lab/api` offers constrained query, header and body editors and presets. The browser sends same-origin `fetch` requests directly to those known routes and displays the actual status, elapsed browser time, response headers and body. An eight-second client timeout and an explicit unavailable state handle failed requests. It cannot choose a host or arbitrary path.
+
+`backend/app/api/playground.py` supplies a fixed synthetic item list with pagination and filtering, strict JSON validation, and deliberate 404/409 examples. Existing accounting routes supply the session, invoice, confirmation, payment and journal examples with their existing isolated cookie ledger. The generated schema at `/api/v1/playground/openapi.json` contains only selected portfolio demo operations; default broad OpenAPI routes are disabled. The client renders operation information from this schema and links to the JSON document. No proxy, third-party API or new persistence layer was added.
+
+## Phase 9 approved-content retrieval
+
+`backend/app/rag/corpus.py` is an explicit allowlist of public portfolio facts and portfolio-owned lab descriptions. An operator-only CLI normalizes and chunks this corpus, requests 256-dimensional embeddings through a provider interface, and stores versioned chunks in PostgreSQL `vector(256)` rows. A pgvector cosine-distance query retrieves at most three chunks for a question. There is no public ingestion route, repository crawl, upload path or visitor-specific corpus. Resume text and unapproved professional narratives are absent.
+
+`backend/app/api/assistant.py` limits public questions and concurrent work. With a configured HTTPS provider, the service sends bounded retrieved excerpts to a provider-independent answer interface. It accepts only complete cited source sentences; unsupported model output becomes an explicit unavailable answer. The optional server-sent event route emits the validated result after grounding, so no unvalidated token is exposed. With no provider, a separate keyword-overlap path returns labeled retrieval examples and no generated answer. `/lab/assistant` displays mode, sources, scores and retrieval duration. Provider configuration and credentials remain server-side.
+
+## Phase 10 structured agent tools
+
+`backend/app/agent/tools.py` is the only tool registry. Each of its eight names has a strict Pydantic input model, JSON schema and validated structured result. Profile, skill and project tools expose approved facts or evidence status; knowledge search reads the Phase 9 curated corpus; accounting tools calculate fresh synthetic `Decimal` results; the GitHub tool reads the Phase 11 sanitized public-repository cache. No tool accepts a host, filesystem path, SQL statement or write destination.
+
+`backend/app/agent/engine.py` defines a provider-independent structured selection protocol. The configured HTTPS Chat Completions adapter returns function-call objects; the engine checks names and arguments against the registry, blocks repeated calls and caps rounds and calls. The final response is assembled on the server from validated outputs, so it does not surface provider freeform reasoning. `/api/v1/agent/run` also offers explicitly labeled manual tool inspection for deployments without a provider. `/lab/agent` renders only observable call names, sanitized arguments, statuses, results and timings. Public requests have body, rate, concurrency and timeout bounds.
+
+## Phase 11 professional integrations
+
+`backend/app/services/github_public.py` calls one fixed GitHub public-user repository endpoint, without credentials or redirects. It normalizes a bounded first page, rejects private and foreign records and mismatched links, selects the three most recently updated public repos, and caches results for 15 minutes. ETag revalidation, stale data for up to one day, a short network timeout and rate-limit cooldown keep the portfolio usable when the upstream is slow or unavailable. `/api/v1/integrations/github` exposes only sanitized public fields. The Phase 10 GitHub summary tool reads the same cache. `/github` renders the repositories and links to the exact owner-supplied profile.
+
+`/connect` provides direct GitHub/LinkedIn links, gated resume controls and a contact form. A versioned resume URL stays null until an approved PDF arrives. `/api/v1/contact` validates contact input, checks same-site Origin, limits requests and rejects a honeypot or link-heavy spam before delivery. The `DeliveryProvider` interface has a TLS SMTP implementation driven by server-only environment settings. It sends to a configured, approved recipient and returns success only after SMTP accepts the message. Form content is not persisted by the portfolio. When no provider is configured, the UI disables sending and offers the verified LinkedIn link.
+
+## Phase 12 release architecture
+
+Angular's supported static output mode prerenders the 13 known routes during the production build. Static public copy and metadata are present in HTML before JavaScript runs; lazy feature chunks still hydrate interactive demos in the browser. `RouteSeoService` updates title, description, robots and Open Graph metadata on client navigation. The build postprocessor emits `robots.txt` always, and canonical links, Open Graph URLs and a sitemap only when an approved `PUBLIC_SITE_URL` HTTPS origin is configured. Unapproved case study drafts emit `noindex,follow` and are omitted from the sitemap.
+
+The production frontend image serves the static output through Nginx. A separately configured HTTPS reverse proxy forwards only to the loopback-bound frontend port. Inner Nginx sends a trusted client IP to the internal single-worker FastAPI process, proxies WebSocket upgrades and serves static assets with caching and security headers. The API allows only configured production hosts. CI now starts a local API for live browser tests and builds both images. The [production runbook](PRODUCTION_RUNBOOK.md) covers migration, backup, monitoring and rollback; Docker runtime, TLS proxy and live provider behavior still need deployment checks.
