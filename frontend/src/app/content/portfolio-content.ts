@@ -6,6 +6,13 @@ export interface SkillCategory {
   readonly context: 'professional' | 'portfolio-demo' | 'review';
 }
 
+export interface CapabilitySection {
+  readonly id: string;
+  readonly title: string;
+  readonly description: string;
+  readonly context: 'professional' | 'portfolio-demo';
+}
+
 export interface PortfolioContent {
   readonly name: string;
   readonly title: string;
@@ -15,16 +22,10 @@ export interface PortfolioContent {
   readonly currentCompany: string;
   readonly statement: string;
   readonly summary: readonly string[];
-  readonly capabilities: {
-    readonly backend: string;
-    readonly realtime: string;
-    readonly frontend: string;
-    readonly delivery: string;
-    readonly currentRole: string;
-  };
   readonly resumeUrl: string | null;
   readonly resumeVersion: string | null;
   readonly skills: readonly SkillCategory[];
+  readonly capabilitySections: readonly CapabilitySection[];
 }
 
 // Professional facts are limited to the user-supplied items in docs/CONTENT_SOURCE.md.
@@ -37,20 +38,62 @@ export const portfolioContent: PortfolioContent = {
   currentRole: 'Python Developer',
   currentCompany: 'Keypress IT Service',
   statement:
-    'Building scalable backend systems, accounting platforms and real-time communication experiences.',
+    'Building backend systems that connect complex business workflows, financial transactions and real-time user experiences.',
   summary: [
     'I work across Python backend services and product interfaces, connecting API design, real-time communication and practical delivery.',
     'My professional focus includes accounting systems, FastAPI, Angular and Flutter. I also work with production deployment, CI/CD and monitoring.',
   ],
-  capabilities: {
-    backend:
-      'Python, FastAPI and REST APIs are at the center of my engineering work, including accounting systems and production services.',
-    realtime:
-      'WebSocket and real-time communication experience for products where timely feedback matters.',
-    frontend: 'Angular and Flutter across web and mobile product surfaces.',
-    delivery: 'Production deployment, CI/CD and monitoring as part of the engineering workflow.',
-    currentRole: 'Python Developer at Keypress IT Service, based in Rajkot, Gujarat.',
-  },
+  capabilitySections: [
+    {
+      id: 'backend',
+      title: 'Backend Systems',
+      description:
+        'Python and FastAPI services for business workflows, validation and REST integration.',
+      context: 'professional',
+    },
+    {
+      id: 'erp',
+      title: 'Accounting & ERP Engineering',
+      description:
+        'Accounting, payments, reporting and operational workflows are areas of professional focus; project responsibilities remain under owner review.',
+      context: 'professional',
+    },
+    {
+      id: 'realtime',
+      title: 'Real-time Communication',
+      description:
+        'WebSocket communication, message state and connection lifecycle across product interfaces.',
+      context: 'professional',
+    },
+    {
+      id: 'financial',
+      title: 'Financial API Integrations',
+      description:
+        'Payment and financial API integration are part of the proposed professional positioning; specific personal contributions await confirmation.',
+      context: 'professional',
+    },
+    {
+      id: 'product',
+      title: 'Web & Mobile Product Engineering',
+      description:
+        'Angular and Flutter interfaces connected to backend services and user workflows.',
+      context: 'professional',
+    },
+    {
+      id: 'reliability',
+      title: 'Deployment & Reliability',
+      description:
+        'Production deployment, CI/CD and monitoring are part of the owner-supplied expertise profile.',
+      context: 'professional',
+    },
+    {
+      id: 'ai-lab',
+      title: 'AI Engineering Lab',
+      description:
+        'Separate portfolio demonstrations explore retrieval, grounded answers and bounded tool use with synthetic or approved public data.',
+      context: 'portfolio-demo',
+    },
+  ],
   resumeUrl: null,
   resumeVersion: null,
   skills: [

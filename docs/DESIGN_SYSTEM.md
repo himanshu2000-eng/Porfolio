@@ -1,5 +1,7 @@
 # Design system
 
+Phase 14 presents seven capability sections through the existing responsive Bento card component. The AI Engineering Lab card is explicitly labeled as a portfolio demonstration; professional focus cards retain their own context. The existing case-study diagram component now displays a classification label, with all public diagrams remaining conceptual. No screenshot, third-party mark or private diagram draft was added to the public interface.
+
 Phase 2 implements a dark-first interface with a compact monogram, clear typography, restrained teal and indigo accents, technical linework, and spacious Bento layouts. It is an original visual system; no third-party product UI or unapproved project imagery is copied.
 
 ## Token source

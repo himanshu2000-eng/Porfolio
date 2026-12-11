@@ -152,62 +152,36 @@ import { professionalLinks } from '../../content/professional-links';
         </div>
 
         <app-bento-grid>
-          <app-bento-card [span]="7" class="capability-card capability-card--backend">
-            <div class="capability-card__top">
-              <span class="card-index">01 / BACKEND</span
-              ><span class="card-symbol" aria-hidden="true">&#123; &#125;</span>
-            </div>
-            <div class="capability-card__body">
-              <h3>Built around the backend.</h3>
-              <p>{{ content.capabilities.backend }}</p>
-              <div class="capability-card__tags">
-                <span>Python</span><span>FastAPI</span><span>REST APIs</span>
+          @for (
+            capability of content.capabilitySections;
+            track capability.id;
+            let number = $index
+          ) {
+            <app-bento-card
+              class="capability-card"
+              [class.capability-card--backend]="capability.id === 'backend'"
+              [class.capability-card--realtime]="capability.id === 'realtime'"
+              [span]="capability.id === 'backend' || capability.id === 'ai-lab' ? 7 : 5"
+            >
+              <div class="capability-card__top">
+                <span class="card-index"
+                  >{{ number + 1 < 10 ? '0' : '' }}{{ number + 1 }} /
+                  {{
+                    capability.context === 'portfolio-demo'
+                      ? 'PORTFOLIO DEMO'
+                      : 'PROFESSIONAL FOCUS'
+                  }}</span
+                >
+                <span class="card-symbol" aria-hidden="true">{{
+                  capability.context === 'portfolio-demo' ? '◇' : '↗'
+                }}</span>
               </div>
-            </div>
-          </app-bento-card>
-          <app-bento-card [span]="5" class="capability-card capability-card--realtime">
-            <div class="capability-card__top">
-              <span class="card-index">02 / REAL TIME</span
-              ><span class="card-symbol" aria-hidden="true">↝</span>
-            </div>
-            <div class="capability-card__body">
-              <div class="signal-graphic" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
+              <div class="capability-card__body">
+                <h3>{{ capability.title }}</h3>
+                <p>{{ capability.description }}</p>
               </div>
-              <h3>Systems in motion.</h3>
-              <p>{{ content.capabilities.realtime }}</p>
-            </div>
-          </app-bento-card>
-          <app-bento-card class="capability-card capability-card--product">
-            <div class="capability-card__top">
-              <span class="card-index">03 / PRODUCT</span
-              ><span class="card-symbol" aria-hidden="true">▦</span>
-            </div>
-            <div class="capability-card__body">
-              <h3>Useful interfaces.</h3>
-              <p>{{ content.capabilities.frontend }}</p>
-            </div>
-          </app-bento-card>
-          <app-bento-card class="capability-card capability-card--delivery">
-            <div class="capability-card__top">
-              <span class="card-index">04 / DELIVERY</span
-              ><span class="card-symbol" aria-hidden="true">↗</span>
-            </div>
-            <div class="capability-card__body">
-              <h3>Beyond the merge.</h3>
-              <p>{{ content.capabilities.delivery }}</p>
-            </div>
-          </app-bento-card>
-          <app-bento-card class="capability-card capability-card--profile">
-            <div class="capability-card__top">
-              <span class="card-index">05 / TODAY</span
-              ><span class="card-symbol" aria-hidden="true">◎</span>
-            </div>
-            <div class="capability-card__body">
-              <h3>Current role.</h3>
-              <p>{{ content.capabilities.currentRole }}</p>
-            </div>
-          </app-bento-card>
+            </app-bento-card>
+          }
         </app-bento-grid>
       </section>
 

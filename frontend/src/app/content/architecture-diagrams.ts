@@ -1,4 +1,6 @@
 export type DiagramKind = 'system' | 'workflow';
+export type DiagramClassification =
+  'Conceptual' | 'Source-informed draft' | 'Approved sanitized architecture';
 export type NodeKind = 'client' | 'service' | 'data' | 'boundary';
 
 export interface ArchitectureNode {
@@ -22,6 +24,7 @@ export interface ArchitectureDiagram {
   readonly id: string;
   readonly title: string;
   readonly kind: DiagramKind;
+  readonly classification?: DiagramClassification;
   readonly scope: string;
   readonly nodes: readonly ArchitectureNode[];
   readonly flows: readonly ArchitectureFlow[];

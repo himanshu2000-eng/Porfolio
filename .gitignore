@@ -32,3 +32,6 @@ node-shasums.txt
 *.log
 .DS_Store
 Thumbs.db
+
+# Owner-review drafts and source evidence; never include in a public repository
+docs/private/

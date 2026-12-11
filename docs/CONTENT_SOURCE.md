@@ -96,3 +96,11 @@ The resume remains gated until the promised PDF and version label are received, 
 ## Phase 12 publication and SEO gate
 
 The owner confirmed that the public domain is undecided. The default build therefore omits canonical URLs, Open Graph URLs and a sitemap; the build generator enables them only for an approved HTTPS origin. Owner-named professional case study drafts remain accessible for local review but emit `noindex,follow` and are excluded from a configured sitemap because detailed publication permission and evidence are still missing. The structured Person data contains only the approved name, title and the two owner-supplied public profile URLs. No resume, contact destination, case study outcome, customer detail or third-party asset was added in this audit.
+
+## Phase 13 source research boundary
+
+Read-only source review found implementations behind several previously supplied ERP and Cloakroom topics and identified a financial API as a possible third case study. The sanitized findings are in `docs/research/`. They verify repository functionality only. They do not establish Himanshu's authorship, exact responsibilities, deployment behavior, publication rights, outcomes or metrics. The requested `cloakroom-api` directory was not found; a related checkout named `cloakroom-api-staging` was reviewed and labeled accordingly. No new professional claim is approved for the portfolio UI or AI corpus. See `docs/research/OWNER_APPROVAL_CHECKLIST.md`.
+
+## Phase 14 owner-review content
+
+The Phase 14 request supplies a supporting statement and seven professional positioning areas. The homepage uses those as a local draft and visibly separates the AI lab from professional experience. Specific financial API responsibility remains expressly pending owner confirmation. Source-informed ERP, Cloakroom and financial narratives and diagram drafts are stored only in Git-ignored `docs/private/phase14/`; they are not publication approvals and are not imported into the frontend, API, prerender output or AI corpus. The existing third Cloakroom Flutter Mobile page remains in place. See `docs/research/PHASE_14_CONTENT_BOUNDARY.md`.

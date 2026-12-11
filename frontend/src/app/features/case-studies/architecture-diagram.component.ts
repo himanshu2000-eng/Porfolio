@@ -10,6 +10,7 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
       <div class="diagram__heading">
         <div>
           <h3 [id]="diagram().id + '-title'">{{ diagram().title }}</h3>
+          <p class="eyebrow">{{ diagram().classification ?? 'Conceptual' }}</p>
           <p>{{ diagram().scope }}</p>
         </div>
         <div class="diagram__controls" aria-label="Diagram zoom controls">

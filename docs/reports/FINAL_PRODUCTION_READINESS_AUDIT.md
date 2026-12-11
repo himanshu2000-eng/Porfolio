@@ -50,7 +50,7 @@ Lighthouse 13.8.0 ran on local prerendered HTTP output, with Chrome in a clean b
 
 | Local scenario | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile home | 91 | 100 | 100 | 100 | 0.91 s | 386 ms | 0 |
+| Mobile home, final build | 95 | 100 | 100 | 100 | 0.90 s | 262 ms | 0 |
 | Desktop lab | 100 | 100 | 100 | 100 | 0.26 s | 0 ms | 0 |
 
 These are lab scores, not public-user Core Web Vitals. Interaction to Next Paint was unavailable without field interaction data; Total Blocking Time is shown as a lab diagnostic. CDN behavior, HTTPS, cache headers and real visitor geography were not measured. SEO scores do not prove indexing, which also depends on the approved domain and content release.
@@ -75,7 +75,7 @@ The [production runbook](../PRODUCTION_RUNBOOK.md) documents private configurati
 | Check | Actual result |
 | --- | --- |
 | Backend Ruff lint/format and Python compile | Passed |
-| Backend pytest | 46 passed, 1 PostgreSQL integration test skipped; 3 dependency/test-client deprecation warnings |
+| Backend pytest | 46 passed, 1 PostgreSQL integration test skipped on the locked Python 3.13.13 environment; 3 dependency/test-client deprecation warnings |
 | Frontend lint, strict TypeScript, production build | Passed; 13 static routes prerendered |
 | Frontend unit tests | 5 passed |
 | Full Chromium end-to-end suite | 40 passed against a local API, including responsive and SEO checks |

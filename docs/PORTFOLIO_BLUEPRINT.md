@@ -1,5 +1,7 @@
 # Portfolio blueprint and implementation roadmap
 
+Phase 14 is an explicitly requested content refinement after the original roadmap. It prepares owner-review case-study and diagram drafts outside the public build, retains the existing third Flutter case study, and improves the homepage's supplied professional positioning. No financial case study publication is implied. See `docs/research/PHASE_14_CONTENT_BOUNDARY.md`.
+
 ## Goal and audience
 
 Build a premium, production-grade engineering portfolio for Himanshu Gondaliya that shows how he approaches backend and product engineering. Primary audiences are recruiters, engineering managers, technical interviewers, and product companies. The portfolio should make technical depth legible quickly while offering optional deeper interaction.

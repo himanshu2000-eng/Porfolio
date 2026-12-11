@@ -21,6 +21,9 @@ export interface CaseStudy {
   readonly slug: string;
   readonly index: string;
   readonly title: string;
+  readonly publicDisplayTitle: string;
+  readonly publicationStatus: 'owner-review';
+  readonly evidenceClassification: 'owner-supplied scope';
   readonly category: CaseStudyCategory;
   readonly introduction: string;
   readonly suppliedTopics: readonly string[];
@@ -37,6 +40,9 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'fuel-station-erp',
     index: '01',
     title: 'Fuel Station ERP',
+    publicDisplayTitle: 'Fuel Station ERP',
+    publicationStatus: 'owner-review',
+    evidenceClassification: 'owner-supplied scope',
     category: 'Accounting systems',
     introduction:
       'An owner-named professional project with a supplied scope spanning fuel operations, accounting workflows and reporting. Implementation and contribution details await owner-approved source material.',
@@ -109,6 +115,9 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'cloakroom-communication-platform',
     index: '02',
     title: 'Cloakroom Communication Platform',
+    publicDisplayTitle: 'Cloakroom Communication Platform',
+    publicationStatus: 'owner-review',
+    evidenceClassification: 'owner-supplied scope',
     category: 'Communication platforms',
     introduction:
       'An owner-named professional project with a supplied scope covering workspace communication and real-time collaboration. Implementation and contribution details await owner-approved source material.',
@@ -180,6 +189,9 @@ export const caseStudies: readonly CaseStudy[] = [
     slug: 'cloakroom-flutter-mobile',
     index: '03',
     title: 'Cloakroom Flutter Mobile',
+    publicDisplayTitle: 'Cloakroom Flutter Mobile',
+    publicationStatus: 'owner-review',
+    evidenceClassification: 'owner-supplied scope',
     category: 'Mobile engineering',
     introduction:
       'An owner-named professional project with a supplied scope for a cross-platform communication client. Implementation and contribution details await owner-approved source material.',

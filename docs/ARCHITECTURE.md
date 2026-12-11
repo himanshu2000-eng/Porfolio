@@ -1,5 +1,9 @@
 # Proposed architecture
 
+Phase 13 read-only research of professional source repositories is documented separately in `docs/research/`. Its source-level observations do not validate the portfolio's conceptual case-study diagrams as actual project topology. No professional repository was connected to the application or its AI corpus.
+
+Phase 14 adds a public presentation model for the owner-supplied positioning and a separate typed internal owner-review model in Git-ignored `docs/private/phase14/`. The internal model and source-informed diagram drafts are never imported by Angular or the backend. The interactive architecture component can display a classification label; all existing public diagrams default to **Conceptual**. The **Source-informed draft** classification is used only in private draft data, and **Approved sanitized architecture** is reserved for future explicit approval.
+
 The diagram is the target architecture. Phases 1–4 establish the Angular shell, FastAPI API, PostgreSQL foundation, UI system, sourced profile and case study presentation. Phases 5–10 add conceptual diagrams and separate synthetic accounting, WebSocket, API, retrieval and agent demonstrations. Phase 11 adds a public GitHub cache and a source-gated contact adapter. The Phase 12 release audit adds static prerendering and operational checks; production deployment remains unverified.
 
 ## Phase 4 case study boundary

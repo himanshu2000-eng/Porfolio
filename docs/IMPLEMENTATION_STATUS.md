@@ -19,6 +19,8 @@ Updated: 2026-12-11 (Asia/Calcutta)
 | 10 — AI agent tool-calling playground | Implemented; manual and mocked-provider checks passed, live provider unverified | Eight validated tools, bounded structured selection, observable traces and grounded summaries; backend 39 tests passed (1 database test skipped), frontend lint/typecheck/build, 5 unit tests and 32 Chromium tests passed. See Phase 10 report. |
 | 11 — Professional integrations | Implemented with source-gated resume and delivery | Owner-supplied GitHub and LinkedIn links, cached public repositories, recruiter path and validated contact delivery adapter. Resume PDF/version and contact recipient/provider settings are pending. See Phase 11 report. |
 | 12 — Final production readiness and release audit | Local audit implemented; public release not approved or verified | Static prerendering of 13 routes, route metadata, gated canonical/sitemap generator, security and CI fixes, deployment runbook, dependency audits and local browser/Lighthouse checks. See final audit. |
+| 13 — Professional project intelligence | Documentation complete; publication still gated | Read-only review of seven source repositories, sanitized evidence matrix and case-study recommendations. Personal contribution, runtime behavior and publication rights remain unverified. See Phase 13 report. |
+| 14 — Evidence-based content finalization | Explicit available scope implemented locally; publication gated | Seven homepage capabilities and typed private case/diagram drafts prepared; existing third Flutter page retained. Build and privacy checks documented in Phase 14 report. The attachment continuation is missing. |
 
 ## Feature status
 
@@ -32,7 +34,9 @@ Phases 1–12 provide a statically prerendered Angular application with lazy int
 - An approved HTTPS public domain for canonical URLs and the sitemap; the owner confirmed the domain is undecided.
 - Hosting and AI provider choices remain unconfigured; live AI/provider paths are unverified.
 - Docker image build and Compose runtime checks require a Docker-capable environment. The Docker CLI exists locally, but access to the daemon was denied.
+- Phase 13 owner review of source-derived findings, individual contribution and whether financial API work can be described publicly. The requested `cloakroom-api` directory was not found; `cloakroom-api-staging` was analyzed.
+- Phase 14 attachment continuation is missing after an incomplete sentence; any additional requirements in that continuation need review.
 
 ## Next authorized action
 
-Phase 12 was explicitly requested. Its release audit and preparation work are recorded in `docs/reports/FINAL_PRODUCTION_READINESS_AUDIT.md` and `docs/PRODUCTION_RUNBOOK.md`. Public release remains blocked by source/asset approvals, the undecided domain and incomplete container/TLS/live-provider verification. No deployment was performed.
+Phase 14 was explicitly requested and is documented in `docs/reports/PHASE_14_IMPLEMENTATION_REPORT.md`. The next content action is owner review of personal contribution, disclosure boundaries and the private candidate. Public release remains blocked by source/asset approvals, the undecided domain and incomplete container/TLS/live-provider verification. No deployment was performed.

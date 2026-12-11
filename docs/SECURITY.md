@@ -1,5 +1,9 @@
 # Security and privacy plan
 
+Phase 13 research was limited to read-only inspection of local professional source. The repository research documents contain only sanitized capability descriptions and module/test categories; they exclude code, private routes, credentials, infrastructure, records and partner identities. Source-level findings are not a production security audit or permission to publish. Owner approval remains required before moving any professional detail into the UI or AI corpus.
+
+Phase 14 stores owner-review narratives and source-informed diagram data under Git-ignored `docs/private/phase14/` and does not import them into the public application, APIs or AI retrieval corpus. This is a repository/build boundary, not an access-control mechanism for an already published file. Public case-study pages remain review-only and `noindex` does not protect them; only approved details should ever be moved there. A build artifact check is required to confirm the private financial draft is absent.
+
 This document defines controls for the application. Phase 1 includes environment-based settings, production CORS validation, local secret exclusion, normalized public errors, request IDs, database readiness, and loopback-bound Compose ports. Later feature-specific and deployment controls remain pending.
 
 Phase 2 UI interactions (skill filtering, lab search, dialog, tooltip and code copying) run locally in the browser. They do not request AI services, access professional project data, or submit visitor input to the backend. Project cards remain labeled placeholders until approved content exists.
