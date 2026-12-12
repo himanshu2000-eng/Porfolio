@@ -23,7 +23,7 @@
   border: 1px solid #334743;
   border-radius: 999px;
   background: #11201e;
-  color: #9ad9cf;
+  color: #d2a3ff;
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 650;
@@ -34,7 +34,7 @@
   height: 0.44rem;
   border-radius: 50%;
   background: var(--color-accent);
-  box-shadow: 0 0 0 4px rgb(45 212 191 / 11%);
+  box-shadow: 0 0 0 4px rgb(0 229 160 / 11%);
 }
 .hero__overline {
   margin-bottom: 0.7rem;
@@ -167,7 +167,7 @@
   right: -6rem;
   width: 18rem;
   height: 18rem;
-  border: 1px solid rgb(45 212 191 / 12%);
+  border: 1px solid rgb(0 229 160 / 12%);
   border-radius: 50%;
   content: '';
   pointer-events: none;
@@ -246,7 +246,7 @@
 .system-map__glyph--backend {
   border-color: #4d5069;
   background: #2b2e43;
-  color: #b4bafc;
+  color: #d2a3ff;
 }
 .system-map__glyph--delivery {
   border-color: #485751;
@@ -338,7 +338,7 @@
 .capability-card--backend {
   min-height: 23rem;
   background:
-    radial-gradient(circle at 93% 12%, rgb(45 212 191 / 7%), transparent 45%), var(--color-surface);
+    radial-gradient(circle at 93% 12%, rgb(0 229 160 / 7%), transparent 45%), var(--color-surface);
 }
 .capability-card--backend h3 {
   max-width: 14ch;
@@ -383,7 +383,7 @@
 }
 .signal-graphic span:nth-child(3) {
   height: 4.2rem;
-  background: #9ca7ee;
+  background: #d2a3ff;
 }
 .signal-graphic span:nth-child(4) {
   height: 2.7rem;
@@ -440,7 +440,7 @@
   bottom: -9rem;
   width: 19rem;
   height: 19rem;
-  border: 1px solid rgb(45 212 191 / 13%);
+  border: 1px solid rgb(0 229 160 / 13%);
   border-radius: 50%;
   content: '';
 }

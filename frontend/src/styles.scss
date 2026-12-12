@@ -2,17 +2,21 @@
 
 :root {
   color-scheme: dark;
-  --color-canvas: #09090b;
-  --color-surface: #111113;
-  --color-surface-raised: #18181b;
-  --color-accent: #2dd4bf;
-  --color-accent-soft: #103b38;
-  --color-accent-secondary: #818cf8;
-  --color-text: #fafafa;
-  --color-text-muted: #a1a1aa;
-  --color-border: #27272a;
-  --color-border-strong: #3f3f46;
-  --color-control-border: #62626b;
+  --color-canvas: #080d12;
+  --color-surface: #10191f;
+  --color-surface-raised: #152128;
+  --color-accent: #00e5a0;
+  --color-accent-soft: #103b30;
+  --color-accent-secondary: #d2a3ff;
+  --color-text: #f1f5f9;
+  --color-text-muted: #b2b2bc;
+  --color-border: rgb(0 229 160 / 14%);
+  --color-border-strong: rgb(0 229 160 / 45%);
+  --color-control-border: #6c6c78;
+  --color-accent-hover: #34f5b5;
+  --color-violet: #8b5cf6;
+  --color-green-glow: rgb(0 229 160 / 12%);
+  --color-violet-glow: rgb(139 92 246 / 8%);
   --color-danger: #fda4af;
   --radius-card: 1.25rem;
   --radius-control: 0.75rem;
@@ -45,7 +49,9 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background: var(--color-canvas);
+  background:
+    radial-gradient(ellipse at 85% 10%, var(--color-violet-glow), transparent 35%),
+    radial-gradient(ellipse at 15% 45%, rgb(0 229 160 / 5%), transparent 40%), var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -60,7 +66,7 @@ body::before {
   height: 55rem;
   top: -28rem;
   right: 0;
-  background: radial-gradient(circle, rgb(45 212 191 / 7%), transparent 64%);
+  background: radial-gradient(circle, rgb(0 229 160 / 7%), transparent 64%);
   content: '';
   pointer-events: none;
 }
@@ -124,7 +130,7 @@ h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-secondary);
   outline-offset: 4px;
 }
 
@@ -249,5 +255,26 @@ h3 {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
+  }
+}
+
+/* Shared surface depth also reaches feature panels through existing tokens. */
+.hero h1 span {
+  text-shadow: 0 0 24px var(--color-green-glow);
+}
+.system-map {
+  background:
+    radial-gradient(ellipse at 95% 5%, var(--color-violet-glow), transparent 50%),
+    var(--color-surface);
+}
+@media (max-width: 620px), (prefers-reduced-motion: reduce) {
+  body {
+    background: var(--color-canvas);
+  }
+  .bento-card:hover,
+  .project-card:hover,
+  .ui-button:hover:not(:disabled) {
+    transform: none;
+    box-shadow: none;
   }
 }

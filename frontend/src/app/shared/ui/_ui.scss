@@ -25,7 +25,8 @@
   color: #071311;
 }
 .ui-button--solid:hover:not(:disabled) {
-  background: #6be6d6;
+  background: var(--color-accent-hover);
+  box-shadow: 0 0 16px var(--color-green-glow);
 }
 .ui-button--outline {
   border-color: var(--color-control-border);
@@ -70,7 +71,7 @@
 }
 .ui-field:focus-visible {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgb(45 212 191 / 16%);
+  box-shadow: 0 0 0 3px rgb(0 229 160 / 16%);
 }
 
 .bento-grid {
@@ -89,11 +90,15 @@
   border-radius: var(--radius-card);
   background: var(--color-surface);
   transition:
-    border-color 180ms ease,
-    transform 180ms ease;
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
 }
 .bento-card:hover {
   border-color: var(--color-border-strong);
+  box-shadow:
+    0 0 16px var(--color-green-glow),
+    0 0 24px var(--color-violet-glow);
   transform: translateY(-3px);
 }
 .bento-card--span-5 {
@@ -131,11 +136,15 @@
   border-radius: var(--radius-card);
   background: var(--color-surface);
   transition:
-    border-color 180ms ease,
-    transform 180ms ease;
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
 }
 .project-card:hover {
   border-color: var(--color-border-strong);
+  box-shadow:
+    0 0 16px var(--color-green-glow),
+    0 0 24px var(--color-violet-glow);
   transform: translateY(-3px);
 }
 .project-card__art {
@@ -152,7 +161,7 @@
 .project-card__art::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(125deg, transparent 25%, rgb(45 212 191 / 4%) 100%);
+  background: linear-gradient(125deg, transparent 25%, rgb(0 229 160 / 4%) 100%);
   content: '';
 }
 .project-card__node {
@@ -171,8 +180,8 @@
 .project-card__node--two {
   top: 6rem;
   left: 46%;
-  background: #1f2230;
-  border-color: #454967;
+  background: #2a2037;
+  border-color: #72518c;
 }
 .project-card__node--three {
   top: 2.3rem;
@@ -234,7 +243,7 @@
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  background: #121416;
+  background: var(--color-surface);
 }
 .code-block__bar,
 .terminal__bar {

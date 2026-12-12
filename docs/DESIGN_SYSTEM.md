@@ -1,8 +1,10 @@
 # Design system
 
+Phase 15 keeps the original black and green foundation and adds purple only as a small supporting accent. The visual target is approximately 75% black/dark slate, 20% emerald and 5% violet; these are design proportions, not a measured pixel audit. Purple appears in small illustration details and keyboard focus while green remains the primary action and brand color. Muted text and control borders are lightened for at least 10% higher contrast in those representative pairings.
+
 Phase 14 presents seven capability sections through the existing responsive Bento card component. The AI Engineering Lab card is explicitly labeled as a portfolio demonstration; professional focus cards retain their own context. The existing case-study diagram component now displays a classification label, with all public diagrams remaining conceptual. No screenshot, third-party mark or private diagram draft was added to the public interface.
 
-Phase 2 implements a dark-first interface with a compact monogram, clear typography, restrained teal and indigo accents, technical linework, and spacious Bento layouts. It is an original visual system; no third-party product UI or unapproved project imagery is copied.
+Phase 2 implemented a dark-first interface with a compact monogram, clear typography, restrained teal and indigo accents, technical linework, and spacious Bento layouts. Phase 15 changes the secondary indigo emphasis to sparse purple highlights. It is an original visual system; no third-party product UI or unapproved project imagery is copied.
 
 ## Token source
 
@@ -10,15 +12,15 @@ Phase 2 implements a dark-first interface with a compact monogram, clear typogra
 
 | Token | Value | Purpose |
 | --- | --- | --- |
-| `--color-canvas` | `#09090b` | Page background |
-| `--color-surface` | `#111113` | Cards and panels |
-| `--color-surface-raised` | `#18181b` | Controls and elevated panels |
-| `--color-accent` | `#2dd4bf` | Primary actions and focus |
-| `--color-accent-secondary` | `#818cf8` | Limited secondary emphasis |
-| `--color-text` | `#fafafa` | Primary text |
-| `--color-text-muted` | `#a1a1aa` | Secondary text |
-| `--color-border` | `#27272a` | Decorative separators |
-| `--color-control-border` | `#62626b` | Control boundaries with non-text contrast |
+| `--color-canvas` | `#080d12` | Page background |
+| `--color-surface` | `#10191f` | Cards and panels |
+| `--color-surface-raised` | `#152128` | Controls and elevated panels |
+| `--color-accent` | `#00e5a0` | Primary actions and brand accents |
+| `--color-accent-secondary` | `#d2a3ff` | Sparse purple highlights and keyboard focus |
+| `--color-text` | `#f1f5f9` | Primary text |
+| `--color-text-muted` | `#b2b2bc` | Secondary text |
+| `--color-border` | `rgb(0 229 160 / 14%)` | Decorative separators |
+| `--color-control-border` | `#6c6c78` | Control boundaries with non-text contrast |
 | `--radius-card` | `1.25rem` | Cards |
 | `--radius-control` | `0.75rem` | Inputs and buttons |
 | `--content-max` | `80rem` | Content measure |
@@ -27,19 +29,18 @@ The spacing scale uses `--space-1` through `--space-24` in quarter-rem increment
 
 ## Contrast review
 
-WCAG contrast ratios were calculated from the sRGB token values. Key pairings meet AA thresholds:
+Final solid-color token ratios (decorative translucent borders are not control boundaries):
 
-| Pairing | Ratio |
+| Pair | Ratio |
 | --- | --- |
-| Primary text on canvas | 19.06:1 |
-| Muted text on canvas | 7.76:1 |
-| Muted text on surface | 7.36:1 |
-| Teal accent on surface | 10.13:1 |
-| Indigo accent on surface | 6.32:1 |
-| Dark button text on teal accent | 10.16:1 |
-| Control border on surface | 3.12:1 |
+| Primary text on canvas | 17.80:1 |
+| Muted text on surface | 8.46:1 |
+| Emerald on surface | 10.77:1 |
+| Violet highlight on surface | 8.83:1 |
+| Button text on emerald | 11.45:1 |
+| Control border on surface | 3.43:1 |
 
-A small system-map number initially measured 3.69:1 and was lightened to `#92989c`, producing 5.80:1 on its card background. Decorative card borders are intentionally subtler; interactive control boundaries use the separate control-border token. Contrast must be rechecked when future phases introduce new colors or images.
+Violet atmosphere uses #8b5cf6 at low opacity; readable violet details use #d2a3ff. Mobile and reduced-motion styles remove card elevation and decorative page gradients.
 
 ## Components and ownership
 
@@ -59,7 +60,7 @@ A small system-map number initially measured 3.69:1 and was lightened to `#92989
 - Desktop layouts use a 12-column Bento grid and three-column project or lab grids. At roughly 950px, Bento cards use two columns; at 620px and below, content stacks in a single reading column.
 - Navigation changes to a disclosure menu below 850px. Escape closes the menu and restores focus to its trigger.
 - Native `<dialog>` supplies modal semantics and Escape behavior. Closing restores focus to the opener. Tooltip visibility combines hover and focus state so one input mode cannot hide the other.
-- Focus rings use the teal accent and remain visible on dark surfaces. Inputs have explicit labels; buttons and icon controls have accessible names.
+- Global focus outlines use the purple secondary accent and remain visible on dark surfaces; focused inputs retain their green border and glow. Inputs have explicit labels; buttons and icon controls have accessible names.
 - Router view transitions and page entrance motion are short and use opacity/translation only. `prefers-reduced-motion: reduce` removes their animation through CSS. Skeleton animation also stops under this preference.
 - Each route has one main landmark and one level-one heading. The skip link reaches `#main`.
 

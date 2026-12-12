@@ -46,7 +46,7 @@
   overflow: auto;
   border: 1px solid var(--color-border);
   border-radius: 0.8rem;
-  background: #0d1418;
+  background: var(--color-canvas);
 }
 .diagram__viewport:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -63,7 +63,7 @@
   inset: 0;
 }
 .diagram__canvas line {
-  stroke: #8999a6;
+  stroke: var(--color-accent);
   stroke-width: 2;
 }
 .diagram__node {
@@ -188,4 +188,8 @@
   .diagram__viewport {
     max-height: 26rem;
   }
+}
+
+.diagram__canvas marker path {
+  fill: var(--color-accent);
 }

@@ -1,5 +1,7 @@
 # Portfolio blueprint and implementation roadmap
 
+Phase 15 is the owner-requested visual refinement: retain the black and green theme, add purple sparingly at an approximate 75/20/5 black/green/purple visual balance, and improve contrast for secondary text and controls.
+
 Phase 14 is an explicitly requested content refinement after the original roadmap. It prepares owner-review case-study and diagram drafts outside the public build, retains the existing third Flutter case study, and improves the homepage's supplied professional positioning. No financial case study publication is implied. See `docs/research/PHASE_14_CONTENT_BOUNDARY.md`.
 
 ## Goal and audience
