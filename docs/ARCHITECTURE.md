@@ -1,5 +1,15 @@
 # Proposed architecture
 
+## Himanshu AI assistant upgrade
+
+A root-level floating launcher and `/lab/assistant` use one Angular signal service, so conversation state survives navigation between them. The service calls the existing FastAPI assistant route through same-origin SSE. The backend uses the versioned approved JSON knowledge manifest, pgvector similarity search and a configured HTTPS provider. The provider adapter yields real upstream deltas; the API buffers each cited sentence until strict source verification passes before sending it to the client. The RAG inspector exposes public retrieved excerpts, scores and measured retrieval/generation times. Missing provider configuration remains an explicit offline source-explorer state. No visitor chat is stored in PostgreSQL. See [assistant operations](AI_ASSISTANT_OPERATIONS.md).
+
+
+## Phase 15 project expansion boundary
+
+The typed catalog contains five studies across Fuel Station, Cloakroom and Financial Engineering. The two new source-informed drafts and nine conceptual diagrams live in separate internal modules. Angular production file replacements substitute empty modules, so production prerendering, homepage, listing, SEO and bundles retain only the earlier three owner-review studies. Development builds expose all five for local review. `/projects/:slug` is the new detail route pattern; earlier `/work/:slug` URLs remain. Category and ecosystem filters use the catalog. No professional source is imported into the frontend or AI corpus. Promotion requires owner approval and a deliberate production replacement change.
+
+
 Phase 13 read-only research of professional source repositories is documented separately in `docs/research/`. Its source-level observations do not validate the portfolio's conceptual case-study diagrams as actual project topology. No professional repository was connected to the application or its AI corpus.
 
 Phase 14 adds a public presentation model for the owner-supplied positioning and a separate typed internal owner-review model in Git-ignored `docs/private/phase14/`. The internal model and source-informed diagram drafts are never imported by Angular or the backend. The interactive architecture component can display a classification label; all existing public diagrams default to **Conceptual**. The **Source-informed draft** classification is used only in private draft data, and **Approved sanitized architecture** is reserved for future explicit approval.

@@ -57,5 +57,12 @@ export const routes: Routes = [
         (module) => module.CaseStudyDetailPage,
       ),
   },
+  {
+    path: 'projects/:slug',
+    loadComponent: () =>
+      import('./features/case-studies/case-study-detail.page').then(
+        (module) => module.CaseStudyDetailPage,
+      ),
+  },
   { path: '**', redirectTo: '' },
 ];

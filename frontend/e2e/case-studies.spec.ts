@@ -15,19 +15,19 @@ test('project index filters by domain and navigates', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/work');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Engineering case studies.');
-  await expect(page.locator('app-project-card')).toHaveCount(3);
+  await expect(page.locator('app-project-card')).toHaveCount(5);
   await page.screenshot({
     path: resolve(screenshotDir, 'phase-04-index-desktop.png'),
     fullPage: true,
     animations: 'disabled',
   });
 
-  const mobile = page.getByRole('button', { name: 'Mobile engineering' });
+  const mobile = page.getByRole('button', { name: 'Mobile Applications' });
   await mobile.click();
   await expect(mobile).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('status')).toHaveText('1 project');
-  await expect(page.locator('app-project-card')).toHaveCount(1);
-  await page.getByRole('link', { name: 'Read case study' }).click();
+  await expect(page.getByRole('status')).toHaveText('2 projects');
+  await expect(page.locator('app-project-card')).toHaveCount(2);
+  await page.getByRole('link', { name: 'Read case study' }).first().click();
   await expect(page).toHaveURL(/\/work\/cloakroom-flutter-mobile$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cloakroom Flutter Mobile');
 });
@@ -38,7 +38,7 @@ for (const project of studies) {
     await page.goto(`/work/${project.slug}`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.name);
     await expect(page.getByRole('note', { name: 'Evidence status' })).toContainText(
-      'Implementation, individual contribution and publication details remain under review.',
+      'Individual contribution and publication details remain under review.',
     );
     await expect(page.locator('.topic-grid li')).toHaveCount(project.topics);
     for (const section of [
@@ -73,7 +73,7 @@ for (const project of studies) {
 test('mobile project page is readable and routes to the lab plan', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/work');
-  await expect(page.locator('app-project-card')).toHaveCount(3);
+  await expect(page.locator('app-project-card')).toHaveCount(5);
   await page.screenshot({
     path: resolve(screenshotDir, 'phase-04-index-mobile.png'),
     fullPage: true,
@@ -97,13 +97,13 @@ test('mobile project page is readable and routes to the lab plan', async ({ page
 test('tablet index and detail retain a readable layout', async ({ page }) => {
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.goto('/work');
-  await expect(page.locator('app-project-card')).toHaveCount(3);
+  await expect(page.locator('app-project-card')).toHaveCount(5);
   await page.screenshot({
     path: resolve(screenshotDir, 'phase-04-index-tablet.png'),
     fullPage: true,
     animations: 'disabled',
   });
-  const accounting = page.getByRole('button', { name: 'Accounting systems' });
+  const accounting = page.getByRole('button', { name: 'ERP & Accounting' });
   await accounting.focus();
   await page.keyboard.press('Enter');
   await expect(accounting).toHaveAttribute('aria-pressed', 'true');

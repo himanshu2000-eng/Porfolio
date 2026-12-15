@@ -1,5 +1,8 @@
 # Case study recommendations
 
+Phase 15 supersedes the earlier three-candidate presentation plan for local review: retain all three existing studies and add separate Nordic Bank API and Fuel Station Mobile App drafts. Keep the new studies out of production until title, narrative, contribution and disclosure approval are recorded. The existing recommendation table below is historical Phase 13 editorial advice, not the current route inventory.
+
+
 These are editorial recommendations for a Python Backend and Product Engineer with four years of owner-supplied experience. They are not publication approval. Scores are relative editorial judgments from checked-out source breadth, not performance metrics.
 
 | Candidate | Backend depth | System complexity | Product relevance | Interview value | Recommendation |

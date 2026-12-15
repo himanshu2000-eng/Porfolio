@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
-import { caseStudies } from '../../content/case-studies';
+import { visibleCaseStudies } from '../../content/case-studies';
 
 interface PageSeo {
   title: string;
@@ -16,6 +16,11 @@ const homeSeo: PageSeo = {
   description:
     'Himanshu Gondaliya is a Python Backend & Product Engineer working with FastAPI, Angular, Flutter, APIs and real-time systems.',
   indexable: true,
+};
+const unavailableProjectSeo: PageSeo = {
+  title: `Project Review Unavailable | ${owner}`,
+  description: 'This project draft is unavailable in the public portfolio.',
+  indexable: false,
 };
 const pages: Record<string, PageSeo> = {
   '/': homeSeo,
@@ -72,8 +77,8 @@ const pages: Record<string, PageSeo> = {
   },
 };
 
-for (const study of caseStudies) {
-  pages[`/work/${study.slug}`] = {
+for (const study of visibleCaseStudies) {
+  pages[`${study.index === '04' || study.index === '05' ? '/projects' : '/work'}/${study.slug}`] = {
     title: `${study.title} · Case Study Draft | ${owner}`,
     description: study.introduction,
     indexable: false,
@@ -95,7 +100,7 @@ export class RouteSeoService {
 
   private update(url: string): void {
     const path = (url.split(/[?#]/, 1)[0] ?? '/').replace(/\/$/, '') || '/';
-    const seo = pages[path] ?? homeSeo;
+    const seo = pages[path] ?? (path.startsWith('/projects/') ? unavailableProjectSeo : homeSeo);
     this.title.setTitle(seo.title);
     this.meta.updateTag({ name: 'description', content: seo.description });
     this.meta.updateTag({

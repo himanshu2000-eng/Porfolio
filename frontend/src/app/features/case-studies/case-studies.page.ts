@@ -1,6 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CaseStudyCategory, caseStudies, caseStudyCategories } from '../../content/case-studies';
+import {
+  CaseStudyCategory,
+  ProjectEcosystem,
+  visibleCaseStudies,
+  caseStudyCategories,
+  projectEcosystems,
+} from '../../content/case-studies';
 import { ProjectCardComponent } from '../../shared/ui/project-card.component';
 
 type Filter = 'All projects' | CaseStudyCategory;
@@ -15,9 +21,8 @@ type Filter = 'All projects' | CaseStudyCategory;
         <p class="eyebrow">PROFESSIONAL PROJECTS / OWNER-SUPPLIED SCOPE</p>
         <h1>Engineering case studies.</h1>
         <p>
-          Three project scopes were supplied for this portfolio. The pages distinguish those topics
-          from implementation details, personal contributions and assets that still need owner
-          review.
+          Project drafts across engineering ecosystems. Repository observations and owner-supplied
+          topics are distinguished from personal contributions and approved assets.
         </p>
       </div>
 
@@ -38,6 +43,18 @@ type Filter = 'All projects' | CaseStudyCategory;
             </button>
           }
         </div>
+        <div class="work-page__filters" role="group" aria-label="Filter ecosystems">
+          @for (ecosystem of ecosystems; track ecosystem) {
+            <button
+              type="button"
+              [class.is-selected]="selectedEcosystem() === ecosystem"
+              [attr.aria-pressed]="selectedEcosystem() === ecosystem"
+              (click)="selectedEcosystem.set(ecosystem)"
+            >
+              {{ ecosystem }}
+            </button>
+          }
+        </div>
         <p class="work-page__result" role="status">
           {{ filteredStudies().length }}
           {{ filteredStudies().length === 1 ? 'project' : 'projects' }}
@@ -49,6 +66,10 @@ type Filter = 'All projects' | CaseStudyCategory;
               [title]="study.title"
               [description]="study.introduction"
               [slug]="study.slug"
+              [ecosystem]="study.ecosystem"
+              [category]="study.category"
+              [stack]="study.stack"
+              [capabilities]="study.capabilities"
             />
           }
         </div>
@@ -59,11 +80,27 @@ type Filter = 'All projects' | CaseStudyCategory;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CaseStudiesPage {
-  readonly filters: readonly Filter[] = ['All projects', ...caseStudyCategories];
+  readonly filters: readonly Filter[] = [
+    'All projects',
+    ...caseStudyCategories.filter((category) =>
+      visibleCaseStudies.some((study) => study.categories.includes(category)),
+    ),
+  ];
+  readonly ecosystems: readonly ('All ecosystems' | ProjectEcosystem)[] = [
+    'All ecosystems',
+    ...projectEcosystems.filter((ecosystem) =>
+      visibleCaseStudies.some((study) => study.ecosystem === ecosystem),
+    ),
+  ];
   readonly selectedFilter = signal<Filter>('All projects');
+  readonly selectedEcosystem = signal<'All ecosystems' | ProjectEcosystem>('All ecosystems');
   readonly filteredStudies = computed(() =>
-    this.selectedFilter() === 'All projects'
-      ? caseStudies
-      : caseStudies.filter((study) => study.category === this.selectedFilter()),
+    visibleCaseStudies.filter(
+      (study) =>
+        (this.selectedFilter() === 'All projects' ||
+          study.categories.includes(this.selectedFilter() as CaseStudyCategory)) &&
+        (this.selectedEcosystem() === 'All ecosystems' ||
+          study.ecosystem === this.selectedEcosystem()),
+    ),
   );
 }

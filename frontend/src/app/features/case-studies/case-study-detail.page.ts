@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { caseStudies } from '../../content/case-studies';
+import { visibleCaseStudies } from '../../content/case-studies';
 import { architectureDiagrams } from '../../content/architecture-diagrams';
 import { approvedScreenshots } from '../../content/approved-screenshots';
 import { ArchitectureDiagramComponent } from './architecture-diagram.component';
@@ -23,15 +23,17 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
 
         <header class="case-detail__hero">
           <div>
-            <p class="eyebrow">{{ project.index }} / {{ project.category }}</p>
+            <p class="eyebrow">
+              {{ project.index }} / {{ project.ecosystem }} / {{ project.category }}
+            </p>
             <h1>{{ project.title }}</h1>
             <p class="case-detail__lead">{{ project.introduction }}</p>
           </div>
           <div class="case-detail__status" role="note" aria-label="Evidence status">
             <strong>Evidence status</strong>
             <p>
-              Project name and topics supplied by owner. Implementation, individual contribution and
-              publication details remain under review.
+              {{ project.evidenceClassification }}. Individual contribution and publication details
+              remain under review.
             </p>
           </div>
         </header>
@@ -44,18 +46,22 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
               <a [href]="'#' + section.id">{{ section.title }}</a>
             }
             <a href="#technology">Technology stack</a>
+            @if (project.slug === 'nordic-bank-api' || project.slug === 'fuel-station-mobile-app') {
+              <a href="#architecture-diagrams">Architecture diagrams</a>
+            }
             <a href="#screenshots">Screenshots</a>
+            <a href="#related-projects">Related projects</a>
             <a href="#related-demo">Related demonstration</a>
           </nav>
 
           <article class="case-detail__article">
             <section id="overview" class="case-section" aria-labelledby="overview-title">
               <p class="eyebrow">01 / PROJECT OVERVIEW</p>
-              <h2 id="overview-title">The supplied scope.</h2>
+              <h2 id="overview-title">Project scope.</h2>
               <p>{{ project.introduction }}</p>
               <p class="case-section__notice">
-                The topics below were named in the owner's Phase 4 request. They are a review
-                inventory, not a claim that each item was implemented by Himanshu.
+                These topics are an owner-supplied or repository-observed review inventory. They do
+                not establish individual contribution, deployed behavior or publication approval.
               </p>
               <ul class="topic-grid">
                 @for (topic of project.suppliedTopics; track topic) {
@@ -77,7 +83,11 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
                 <div class="case-section__pending">
                   <span class="case-section__pending-icon" aria-hidden="true">↗</span>
                   <div>
-                    <strong>Verified detail pending</strong>
+                    <strong>{{
+                      section.evidence === 'repository-observed'
+                        ? 'Repository observation · owner review pending'
+                        : 'Verified detail pending'
+                    }}</strong>
                     <p>{{ section.pending }}</p>
                   </div>
                 </div>
@@ -98,8 +108,8 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
               <p class="eyebrow">10 / TECHNOLOGY STACK</p>
               <h2 id="technology-title">Technology stack</h2>
               <p>
-                Only technologies explicitly named in the owner's request appear here. Their precise
-                use and versions need confirmation.
+                Technologies are labeled by evidence source. Their exact use in a deployed system
+                and personal contribution remain under review.
               </p>
               <ul class="stack-list">
                 @for (item of project.stack; track item) {
@@ -108,10 +118,48 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
               </ul>
             </section>
 
+            @if (project.slug === 'nordic-bank-api' || project.slug === 'fuel-station-mobile-app') {
+              <section
+                id="architecture-diagrams"
+                class="case-section"
+                aria-labelledby="architecture-diagrams-title"
+              >
+                <p class="eyebrow">ARCHITECTURE REVIEW</p>
+                <h2 id="architecture-diagrams-title">Interactive architecture concepts</h2>
+                <p>
+                  Components come from a bounded source review. Connections and ordering are
+                  conceptual until a sanitized architecture is approved.
+                </p>
+                @for (diagram of diagrams(project.slug); track diagram.id) {
+                  <app-architecture-diagram [diagram]="diagram" />
+                }
+              </section>
+            }
+
             <section id="screenshots" class="case-section" aria-labelledby="screenshots-title">
               <p class="eyebrow">11 / VISUAL EVIDENCE</p>
               <h2 id="screenshots-title">Approved screenshots</h2>
               <app-screenshot-gallery [images]="screenshots(project.slug)" />
+            </section>
+
+            <section
+              id="related-projects"
+              class="case-section"
+              aria-labelledby="related-projects-title"
+            >
+              <p class="eyebrow">ECOSYSTEM</p>
+              <h2 id="related-projects-title">Related projects</h2>
+              @if (relatedSlugs(project.relatedProjects).length) {
+                @for (slug of relatedSlugs(project.relatedProjects); track slug) {
+                  <p>
+                    <a class="text-link" [routerLink]="[projectPath(slug), slug]"
+                      >{{ relatedTitle(slug) }} ↗</a
+                    >
+                  </p>
+                }
+              } @else {
+                <p>No other project is grouped in this ecosystem.</p>
+              }
             </section>
 
             <section id="related-demo" class="case-section" aria-labelledby="related-demo-title">
@@ -125,9 +173,15 @@ import { ButtonDirective } from '../../shared/ui/button.directive';
                     interface to the professional project.
                   </p>
                 </div>
-                @if (project.slug === 'fuel-station-erp') {
+                @if (
+                  project.slug === 'fuel-station-erp' || project.slug === 'fuel-station-mobile-app'
+                ) {
                   <a appButton variant="outline" routerLink="/lab/accounting"
                     >Open accounting demo <span aria-hidden="true">↗</span></a
+                  >
+                } @else if (project.slug === 'nordic-bank-api') {
+                  <a appButton variant="outline" routerLink="/lab/api"
+                    >Open API demo <span aria-hidden="true">↗</span></a
                   >
                 } @else {
                   <a appButton variant="outline" routerLink="/lab/realtime"
@@ -159,7 +213,13 @@ export class CaseStudyDetailPage {
   private readonly slug = toSignal(this.route.paramMap.pipe(map((params) => params.get('slug'))), {
     initialValue: this.route.snapshot.paramMap.get('slug'),
   });
-  readonly study = computed(() => caseStudies.find((item) => item.slug === this.slug()));
+  readonly study = computed(() => visibleCaseStudies.find((item) => item.slug === this.slug()));
   readonly diagrams = (slug: string) => architectureDiagrams[slug] ?? [];
   readonly screenshots = (slug: string) => approvedScreenshots[slug] ?? [];
+  readonly relatedTitle = (slug: string) =>
+    visibleCaseStudies.find((item) => item.slug === slug)?.title ?? 'Project';
+  readonly relatedSlugs = (slugs: readonly string[]) =>
+    slugs.filter((slug) => visibleCaseStudies.some((item) => item.slug === slug));
+  readonly projectPath = (slug: string) =>
+    slug === 'nordic-bank-api' || slug === 'fuel-station-mobile-app' ? '/projects' : '/work';
 }

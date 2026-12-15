@@ -1,5 +1,15 @@
 # Security and privacy plan
 
+## Himanshu AI assistant upgrade
+
+The public chat retains the existing approved-corpus boundary and never indexes Phase 15 internal project drafts or raw repositories. The knowledge manifest validates an explicit approval flag, local source path, lengths and duplicates. Requests are bounded by 500-character questions, six history turns, a 2,400-character history budget, 4 KiB body limit, per-source and global rate caps, two concurrent streaming calls, provider timeouts and 300 output tokens. Credentials remain server-side. Provider deltas are buffered and source-validated before SSE release. Angular escapes raw HTML and renders only a small set of local-link Markdown; Angular also sanitizes the rendered HTML binding. The frontend aborts on stop or timeout. Process-local limits and possible upstream billing after client disconnect remain residual limitations. Live provider and database indexing have not been verified in this workspace.
+
+
+## Phase 15 financial and mobile draft boundary
+
+The new studies are internal-review data. Production Angular file replacements substitute empty modules before bundling, and production prerendering omits their routes. Local development exposes them for review with `noindex` metadata. No source archive, screenshot, API hostname, account, financial record, provider credential or customer data was copied into the portfolio. The reviewed professional applications and integrations were not run. Promotion requires the owner checklist, security review and a production bundle scan. Direct navigation to an unavailable `/projects/:slug` in production shows an unavailable state and `noindex` metadata.
+
+
 Phase 13 research was limited to read-only inspection of local professional source. The repository research documents contain only sanitized capability descriptions and module/test categories; they exclude code, private routes, credentials, infrastructure, records and partner identities. Source-level findings are not a production security audit or permission to publish. Owner approval remains required before moving any professional detail into the UI or AI corpus.
 
 Phase 14 stores owner-review narratives and source-informed diagram data under Git-ignored `docs/private/phase14/` and does not import them into the public application, APIs or AI retrieval corpus. This is a repository/build boundary, not an access-control mechanism for an already published file. Public case-study pages remain review-only and `noindex` does not protect them; only approved details should ever be moved there. A build artifact check is required to confirm the private financial draft is absent.

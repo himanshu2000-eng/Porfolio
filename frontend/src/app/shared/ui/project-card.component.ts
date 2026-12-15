@@ -15,9 +15,24 @@ import { RouterLink } from '@angular/router';
       </div>
       <div class="project-card__body">
         <span class="eyebrow">Professional project · details under review</span>
+        <span class="project-card__meta">{{ ecosystem() }} / {{ category() }}</span>
         <h3>{{ title() }}</h3>
         <p>{{ description() }}</p>
-        <a class="project-card__link" [routerLink]="['/work', slug()]">
+        <p class="project-card__meta">{{ stack().join(' · ') }}</p>
+        <ul class="project-card__capabilities">
+          @for (capability of capabilities(); track capability) {
+            <li>{{ capability }}</li>
+          }
+        </ul>
+        <a
+          class="project-card__link"
+          [routerLink]="[
+            slug() === 'nordic-bank-api' || slug() === 'fuel-station-mobile-app'
+              ? '/projects'
+              : '/work',
+            slug(),
+          ]"
+        >
           Read case study <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -30,4 +45,8 @@ export class ProjectCardComponent {
   readonly title = input.required<string>();
   readonly description = input.required<string>();
   readonly slug = input.required<string>();
+  readonly ecosystem = input<string>('');
+  readonly category = input<string>('');
+  readonly stack = input<readonly string[]>([]);
+  readonly capabilities = input<readonly string[]>([]);
 }

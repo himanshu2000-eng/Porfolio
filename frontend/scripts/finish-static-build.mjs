@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const root = resolve('dist/portfolio/browser');
@@ -19,7 +19,12 @@ if (origin && !/^https:\/\/[a-z0-9]+(?:[a-z0-9.-]*[a-z0-9])?$/i.test(origin)) {
 }
 
 if (origin) {
-  const paths = [...indexable, '/work/', ...['fuel-station-erp', 'cloakroom-communication-platform', 'cloakroom-flutter-mobile'].map((slug) => `/work/${slug}/`)];
+  const projectPaths = (await Promise.all(['work', 'projects'].map(async (section) =>
+    (await readdir(resolve(root, section), { withFileTypes: true }).catch(() => []))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => `/${section}/${entry.name}/`)
+  ))).flat();
+  const paths = [...indexable, '/work/', ...projectPaths];
   for (const path of paths) {
     const file = resolve(root, path.slice(1), 'index.html');
     const html = await readFile(file, 'utf8');

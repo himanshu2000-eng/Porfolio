@@ -21,7 +21,7 @@ for (const viewport of [
       page.getByRole('heading', { name: 'Engineering across the product.' }),
     ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'The layers behind a product.' })).toBeVisible();
-    await expect(page.locator('app-project-card')).toHaveCount(3);
+    await expect(page.locator('app-project-card')).toHaveCount(5);
     await page.screenshot({
       path: resolve(screenshotDir, `phase-04-home-${viewport.name}.png`),
       fullPage: true,

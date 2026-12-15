@@ -6,7 +6,7 @@ import re
 import threading
 import time
 from collections import deque
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
@@ -31,12 +31,35 @@ from app.rag.pipeline import (
 Question = Annotated[str, StringConstraints(min_length=3, max_length=500, strip_whitespace=True)]
 router = APIRouter(prefix="/assistant", tags=["assistant"])
 _slots = asyncio.Semaphore(2)
+_stream_slots = threading.BoundedSemaphore(2)
 
 
 class AskInput(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     question: Question
     inspect_retrieval: bool = False
+    history: list["ConversationTurn"] = []
+
+
+class ConversationTurn(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    role: Literal["user", "assistant"]
+    content: Annotated[str, StringConstraints(min_length=1, max_length=1200, strip_whitespace=True)]
+
+
+def contextual_question(data: AskInput) -> str:
+    """Carry the last user topic into a bounded follow-up query."""
+    prior = next((turn.content for turn in reversed(data.history) if turn.role == "user"), "")
+    return (
+        f"Previous question: {prior[:250]}\nCurrent question: {data.question}"
+        if prior
+        else data.question
+    )
+
+
+def validate_history(data: AskInput) -> None:
+    if len(data.history) > 6 or sum(len(turn.content) for turn in data.history) > 2400:
+        raise HTTPException(422, "Conversation history exceeds the allowed budget")
 
 
 class RequestLimiter:
@@ -100,7 +123,7 @@ def _source(hit: Hit, index: int, mode: str) -> dict[str, object]:
 
 
 def _compute(data: AskInput) -> dict[str, object]:
-    question = data.question
+    question = contextual_question(data)
     if SENSITIVE.search(question):
         return {
             "mode": "refusal",
@@ -214,21 +237,120 @@ def status() -> dict[str, object]:
 
 @router.post("/ask", dependencies=[Depends(rate_limit)])
 async def ask(data: AskInput) -> dict[str, object]:
+    validate_history(data)
     return await _execute(data)
 
 
 @router.post("/ask/stream", dependencies=[Depends(rate_limit)])
 async def ask_stream(data: AskInput) -> StreamingResponse:
-    result = await _execute(data)
+    validate_history(data)
+    if not _stream_slots.acquire(blocking=False):
+        raise HTTPException(503, "Assistant is busy; retry shortly")
+
+    def frame(event: str, payload: dict[str, object]) -> str:
+        return f"event: {event}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+    async def stream_events():
+        started = time.monotonic()
+        provider = _provider()
+        if (
+            provider is None
+            or SENSITIVE.search(contextual_question(data))
+            or INJECTION.search(contextual_question(data))
+        ):
+            result = _compute(data)
+            yield frame("meta", {key: value for key, value in result.items() if key != "answer"})
+            yield frame("chunk", {"text": str(result["answer"])})
+            yield frame("done", {"total_ms": retrieval_ms(started)})
+            return
+        try:
+            lookup = contextual_question(data)
+            hits = await asyncio.to_thread(vector_search, get_engine(), provider, lookup)
+            retrieval = retrieval_ms(started)
+            yield frame(
+                "meta",
+                {
+                    "mode": "live_ai",
+                    "sources": [],
+                    "retrieved": [
+                        _source(hit, index, "live_ai") for index, hit in enumerate(hits, 1)
+                    ]
+                    if data.inspect_retrieval
+                    else [],
+                    "retrieved_count": len(hits),
+                    "retrieval_ms": retrieval,
+                    "corpus_version": CORPUS_VERSION,
+                },
+            )
+            if not hits or hits[0].score < 0.25:
+                yield frame("chunk", {"text": "Information is unavailable in approved sources."})
+                yield frame("done", {"generation_ms": 0, "total_ms": retrieval_ms(started)})
+                return
+            pending = ""
+            answer = ""
+            cited: set[int] = set()
+            generation_start = time.monotonic()
+            upstream = provider.stream_answer(lookup, hits)
+            while True:
+                delta = await asyncio.to_thread(next, upstream, None)
+                if delta is None:
+                    break
+                pending += delta
+                if len(pending) > 1500 or retrieval_ms(started) > 15000:
+                    raise ValueError("Provider output exceeded limits")
+                match = re.search(r"\[(\d+)\](?:\s+|$)", pending)
+                while match:
+                    sentence = pending[: match.end()].strip()
+                    pending = pending[match.end() :]
+                    if not grounded_answer(sentence, hits):
+                        raise ValueError("Unverified provider output")
+                    if len(answer) + len(sentence) > 1200:
+                        raise ValueError("Answer too long")
+                    answer += (" " if answer else "") + sentence
+                    cited.update(int(index) for index in re.findall(r"\[(\d+)\]", sentence))
+                    yield frame(
+                        "chunk", {"text": (" " if len(answer) > len(sentence) else "") + sentence}
+                    )
+                    match = re.search(r"\[(\d+)\](?:\s+|$)", pending)
+            if not answer:
+                yield frame("chunk", {"text": "Information is unavailable in approved sources."})
+            yield frame(
+                "sources",
+                {
+                    "sources": [
+                        _source(hit, index, "live_ai")
+                        for index, hit in enumerate(hits, 1)
+                        if index in cited
+                    ],
+                    "source_count": len(cited),
+                },
+            )
+            yield frame(
+                "done",
+                {
+                    "generation_ms": round((time.monotonic() - generation_start) * 1000),
+                    "total_ms": retrieval_ms(started),
+                },
+            )
+        except (
+            RuntimeError,
+            ValueError,
+            KeyError,
+            IndexError,
+            TypeError,
+            OSError,
+            SQLAlchemyError,
+        ):
+            yield frame(
+                "error", {"message": "The assistant provider or retrieval store is unavailable."}
+            )
 
     async def events():
-        metadata = {key: value for key, value in result.items() if key != "answer"}
-        yield f"event: meta\ndata: {json.dumps(metadata, ensure_ascii=False)}\n\n"
-        answer = str(result["answer"])
-        for start in range(0, len(answer), 80):
-            payload = json.dumps({"text": answer[start : start + 80]}, ensure_ascii=False)
-            yield f"event: chunk\ndata: {payload}\n\n"
-        yield "event: done\ndata: {}\n\n"
+        try:
+            async for item in stream_events():
+                yield item
+        finally:
+            _stream_slots.release()
 
     return StreamingResponse(
         events(),

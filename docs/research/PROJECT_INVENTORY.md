@@ -1,5 +1,8 @@
 # Phase 13 professional project inventory
 
+Phase 15 rereviewed the extracted `nordic_bank_api`, `fuel-station-mobileapp`, `fuel-station-api-fastapi` and `fuel-station-erp-web` trees in the sibling workspace on 2026-12-15. The requested ZIP filenames were not found. See [Nordic](NORDIC_BANK_ENGINEERING_ANALYSIS.md) and [Fuel Station mobile](FUEL_STATION_MOBILE_ENGINEERING_ANALYSIS.md) notes for the bounded review. No source or runtime integration was added to the portfolio.
+
+
 Source review: 2026-12-11. This is a sanitized, local research summary, not an approved public case study. Repository files were read only. Source presence establishes implemented code paths, not successful deployment, current production behavior, or individual authorship. No project code, private URL, data, or credential is reproduced here.
 
 | Repository | Availability and purpose | Source architecture and stack | Verification boundary |

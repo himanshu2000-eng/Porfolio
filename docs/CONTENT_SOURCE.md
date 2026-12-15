@@ -1,5 +1,15 @@
 # Content source and approval ledger
 
+## Himanshu AI knowledge upgrade
+
+`backend/app/rag/knowledge.json` is a versioned representation of the same seven approved public documents previously embedded in `corpus.py`. No new professional project narrative, resume, individual contribution or unapproved Phase 15 draft was added. The `approved` flag is an operator assertion and must be backed by this ledger and owner review before a new entry is enabled. Project-specific functionality remains unavailable to the public assistant until publication clearance. The manifest can be edited without application-code changes, then validated and indexed through the operator CLI.
+
+
+## Phase 15 local review additions
+
+The current Phase 15 request supplies the names **Nordic Bank API** and **Fuel Station Mobile App** and asks for dedicated studies. Read-only checks of extracted source support limited repository-level descriptions in [Nordic analysis](research/NORDIC_BANK_ENGINEERING_ANALYSIS.md) and [mobile analysis](research/FUEL_STATION_MOBILE_ENGINEERING_ANALYSIS.md). This request authorizes local drafting, not public release of professional claims. Both projects have `internal-review` status; production file replacements exclude their content and diagrams from frontend bundles. The AI corpus is unchanged. No owner-confirmed individual contribution, outcome, screenshot, financial integration permission or architecture clearance has been added.
+
+
 This ledger distinguishes user-provided facts from unverified details. A fact being supplied here permits drafting but does not by itself authorize publication of third-party assets or confidential details. Update this file when the owner supplies or approves new material.
 
 ## User-provided professional facts

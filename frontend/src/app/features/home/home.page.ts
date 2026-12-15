@@ -6,7 +6,7 @@ import { BentoGridComponent } from '../../shared/ui/bento-grid.component';
 import { ButtonDirective } from '../../shared/ui/button.directive';
 import { ProjectCardComponent } from '../../shared/ui/project-card.component';
 import { portfolioContent } from '../../content/portfolio-content';
-import { caseStudies } from '../../content/case-studies';
+import { visibleCaseStudies } from '../../content/case-studies';
 import { professionalLinks } from '../../content/professional-links';
 
 @Component({
@@ -214,6 +214,10 @@ import { professionalLinks } from '../../content/professional-links';
               [title]="project.title"
               [description]="project.introduction"
               [slug]="project.slug"
+              [ecosystem]="project.ecosystem"
+              [category]="project.category"
+              [stack]="project.stack"
+              [capabilities]="project.capabilities"
             />
           }
         </div>
@@ -255,7 +259,9 @@ import { professionalLinks } from '../../content/professional-links';
 })
 export class HomePage {
   readonly content = portfolioContent;
-  readonly studies = caseStudies;
+  readonly studies = [...visibleCaseStudies].sort((a, b) =>
+    a.slug === 'nordic-bank-api' ? -1 : b.slug === 'nordic-bank-api' ? 1 : 0,
+  );
   readonly links = professionalLinks;
   readonly resumeNotice = signal(false);
 }

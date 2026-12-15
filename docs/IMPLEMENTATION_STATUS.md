@@ -1,6 +1,11 @@
 # Implementation status
 
-Updated: 2026-12-12 (Asia/Calcutta)
+## Himanshu AI upgrade — 2026-12-15
+
+The global launcher, shared multi-turn lab chat, real provider-delta SSE path, strict cited-sentence gate, RAG inspector and versioned approved-knowledge manifest are implemented locally. The provider settings are absent and live LLM generation/pgvector ingestion could not be verified; the interface remains honestly in offline source-explorer mode. This feature is **not production-ready**. See [the implementation report](reports/PHASE_16_AI_ASSISTANT_UPGRADE.md) and [operations guide](AI_ASSISTANT_OPERATIONS.md).
+
+
+Updated: 2026-12-15 (Asia/Calcutta)
 
 ## Current state
 
@@ -22,6 +27,7 @@ Updated: 2026-12-12 (Asia/Calcutta)
 | 13 — Professional project intelligence | Documentation complete; publication still gated | Read-only review of seven source repositories, sanitized evidence matrix and case-study recommendations. Personal contribution, runtime behavior and publication rights remain unverified. See Phase 13 report. |
 | 14 — Evidence-based content finalization | Explicit available scope implemented locally; publication gated | Seven homepage capabilities and typed private case/diagram drafts prepared; existing third Flutter page retained. Build and privacy checks documented in Phase 14 report. The attachment continuation is missing. |
 | 15 — Black, green and purple visual refinement | Implemented locally; final checks recorded in Phase 15 report | Green remains primary; purple is limited to small details and focus. Muted text and control borders exceed a 10% contrast-ratio increase. |
+| 15 — Portfolio project expansion | Local review implemented; publication pending | Five project models and nine new conceptual diagrams in development; production excludes the two internal-review drafts. Frontend checks, both builds and 18 targeted/legacy browser tests passed. See Phase 15 expansion report. |
 
 ## Feature status
 
@@ -43,3 +49,7 @@ Phases 1–12 provide a statically prerendered Angular application with lazy int
 Phase 15 visual refinement was explicitly requested and documented in `docs/reports/PHASE_15_NEON_THEME_IMPLEMENTATION_REPORT.md`. Phase 14 was explicitly requested and is documented in `docs/reports/PHASE_14_IMPLEMENTATION_REPORT.md`. The next content action is owner review of personal contribution, disclosure boundaries and the private candidate. Public release remains blocked by source/asset approvals, the undecided domain and incomplete container/TLS/live-provider verification. No deployment was performed.
 
 Phase 15 final verification: lint/typecheck/build and 5 unit tests passed; all 41 browser tests passed, including 65 route/viewport combinations at the five requested widths. Emerald remains primary; violet is restrained atmosphere. See the final neon theme report.
+
+## Functional audit — 2026-12-12
+
+See [the functionality audit](reports/FUNCTIONALITY_AUDIT_2026-12-12.md). Current verification: 41 browser tests, 47 backend tests including live database readiness, 5 frontend unit tests, lint/typecheck/compile/build passed. Live GitHub feed returns four repositories. Database migration 0002 and pgvector 0.8.7 are present, but the RAG chunk table is empty. Resume, SMTP delivery, live AI generation/tool selection, approved case-study details/assets and public-origin sitemap/canonical output remain unavailable. Homepage AI skill copy incorrectly labels implemented offline/manual demos as planned. This audit changed documentation only.

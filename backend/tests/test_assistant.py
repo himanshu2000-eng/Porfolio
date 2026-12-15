@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 
 from app.api import assistant
 from app.main import app
-from app.rag.corpus import DOCUMENTS, SourceDocument
+from app.rag.corpus import DOCUMENTS, SourceDocument, load_knowledge
 from app.rag.pipeline import (
     Chunk,
     Hit,
@@ -157,3 +157,76 @@ def test_rate_limit_is_bounded() -> None:
         assert getattr(error, "status_code", None) == 429
     else:
         raise AssertionError("Rate limit was not enforced")
+
+
+def test_knowledge_manifest_validation(tmp_path) -> None:
+    import json
+
+    file = tmp_path / "knowledge.json"
+    file.write_text(
+        json.dumps(
+            {
+                "version": "test-v2",
+                "documents": [
+                    {
+                        "id": "example",
+                        "title": "Approved example",
+                        "path": "/lab",
+                        "content": "This is a public portfolio example with enough approved text.",
+                        "approved": True,
+                    }
+                ],
+            }
+        )
+    )
+    assert load_knowledge(file)[1][0].id == "example"
+    for unsafe in (False, "yes"):
+        data = json.loads(file.read_text())
+        data["documents"][0]["approved"] = unsafe
+        file.write_text(json.dumps(data))
+        try:
+            load_knowledge(file)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Unapproved knowledge was accepted")
+
+
+def test_streamed_provider_sentences_are_validated_and_history_is_used(monkeypatch) -> None:
+    monkeypatch.setattr(assistant, "_limiter", assistant.RequestLimiter())
+    questions: list[str] = []
+
+    class Provider:
+        def stream_answer(self, question: str, hits: list[Hit]):
+            questions.append(question)
+            yield "Python and FastAPI are supplied skill areas. "
+            yield "[1]"
+
+    hit = Hit(
+        Chunk("1", "skills", "Skills", "/#skills", "Python and FastAPI are supplied skill areas."),
+        0.8,
+    )
+    monkeypatch.setattr(assistant, "_provider", lambda: Provider())
+    monkeypatch.setattr(assistant, "vector_search", lambda *_: [hit])
+    client = TestClient(app)
+    response = client.post(
+        "/api/v1/assistant/ask/stream",
+        json={
+            "question": "And its backend skills?",
+            "history": [{"role": "user", "content": "What are Himanshu's skills?"}],
+            "inspect_retrieval": True,
+        },
+    )
+    assert response.status_code == 200
+    assert "event: chunk" in response.text and "Python and FastAPI" in response.text
+    assert "event: sources" in response.text and "event: done" in response.text
+    assert "Previous question:" in questions[0]
+    assert "Current question:" in questions[0]
+
+    def unsupported(self, question, hits):
+        yield "Himanshu won 99 awards [1]"
+
+    monkeypatch.setattr(Provider, "stream_answer", unsupported)
+    rejected = client.post("/api/v1/assistant/ask/stream", json={"question": "What skills?"})
+    assert "event: error" in rejected.text
+    assert "99 awards" not in rejected.text

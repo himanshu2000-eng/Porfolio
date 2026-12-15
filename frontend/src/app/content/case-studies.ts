@@ -1,5 +1,13 @@
+import { environment } from '../../environments/environment';
+import { internalCaseStudies } from './internal-case-studies';
+
 export type CaseStudyCategory =
-  'Accounting systems' | 'Communication platforms' | 'Mobile engineering';
+  | 'Backend Engineering'
+  | 'ERP & Accounting'
+  | 'Financial Engineering'
+  | 'Web Applications'
+  | 'Mobile Applications';
+export type ProjectEcosystem = 'Fuel Station' | 'Cloakroom' | 'Financial Engineering';
 
 export type ReviewSectionId =
   | 'business-problem'
@@ -12,9 +20,10 @@ export type ReviewSectionId =
   | 'lessons-learned';
 
 export interface ReviewSection {
-  readonly id: ReviewSectionId;
+  readonly id: ReviewSectionId | string;
   readonly title: string;
   readonly pending: string;
+  readonly evidence?: 'repository-observed' | 'owner-review';
 }
 
 export interface CaseStudy {
@@ -22,9 +31,13 @@ export interface CaseStudy {
   readonly index: string;
   readonly title: string;
   readonly publicDisplayTitle: string;
-  readonly publicationStatus: 'owner-review';
-  readonly evidenceClassification: 'owner-supplied scope';
+  readonly publicationStatus: 'owner-review' | 'internal-review';
+  readonly evidenceClassification: 'owner-supplied scope' | 'repository-observed draft';
   readonly category: CaseStudyCategory;
+  readonly categories: readonly CaseStudyCategory[];
+  readonly ecosystem: ProjectEcosystem;
+  readonly capabilities: readonly string[];
+  readonly relatedProjects: readonly string[];
   readonly introduction: string;
   readonly suppliedTopics: readonly string[];
   readonly reviewSections: readonly ReviewSection[];
@@ -35,7 +48,7 @@ export interface CaseStudy {
 // The project names and topic lists below come from the owner's Phase 4 request.
 // Topics are an editorial scope, not proof of implementation, personal contribution,
 // technology selection, production behavior, ownership or publication rights.
-export const caseStudies: readonly CaseStudy[] = [
+export const existingCaseStudies: readonly CaseStudy[] = [
   {
     slug: 'fuel-station-erp',
     index: '01',
@@ -43,7 +56,11 @@ export const caseStudies: readonly CaseStudy[] = [
     publicDisplayTitle: 'Fuel Station ERP',
     publicationStatus: 'owner-review',
     evidenceClassification: 'owner-supplied scope',
-    category: 'Accounting systems',
+    category: 'ERP & Accounting',
+    categories: ['ERP & Accounting', 'Backend Engineering', 'Web Applications'],
+    ecosystem: 'Fuel Station',
+    capabilities: ['Accounting workflows', 'Inventory', 'Fuel operations'],
+    relatedProjects: ['fuel-station-mobile-app'],
     introduction:
       'An owner-named professional project with a supplied scope spanning fuel operations, accounting workflows and reporting. Implementation and contribution details await owner-approved source material.',
     suppliedTopics: [
@@ -118,7 +135,11 @@ export const caseStudies: readonly CaseStudy[] = [
     publicDisplayTitle: 'Cloakroom Communication Platform',
     publicationStatus: 'owner-review',
     evidenceClassification: 'owner-supplied scope',
-    category: 'Communication platforms',
+    category: 'Web Applications',
+    categories: ['Web Applications', 'Backend Engineering'],
+    ecosystem: 'Cloakroom',
+    capabilities: ['Messaging', 'Workspace permissions', 'Real-time communication'],
+    relatedProjects: ['cloakroom-flutter-mobile'],
     introduction:
       'An owner-named professional project with a supplied scope covering workspace communication and real-time collaboration. Implementation and contribution details await owner-approved source material.',
     suppliedTopics: [
@@ -192,7 +213,11 @@ export const caseStudies: readonly CaseStudy[] = [
     publicDisplayTitle: 'Cloakroom Flutter Mobile',
     publicationStatus: 'owner-review',
     evidenceClassification: 'owner-supplied scope',
-    category: 'Mobile engineering',
+    category: 'Mobile Applications',
+    categories: ['Mobile Applications'],
+    ecosystem: 'Cloakroom',
+    capabilities: ['Flutter client', 'API integration', 'Communication workflows'],
+    relatedProjects: ['cloakroom-communication-platform'],
     introduction:
       'An owner-named professional project with a supplied scope for a cross-platform communication client. Implementation and contribution details await owner-approved source material.',
     suppliedTopics: [
@@ -265,8 +290,23 @@ export const caseStudies: readonly CaseStudy[] = [
   },
 ];
 
+export const caseStudies: readonly CaseStudy[] = [...existingCaseStudies, ...internalCaseStudies];
+
 export const caseStudyCategories: readonly CaseStudyCategory[] = [
-  'Accounting systems',
-  'Communication platforms',
-  'Mobile engineering',
+  'Backend Engineering',
+  'ERP & Accounting',
+  'Financial Engineering',
+  'Web Applications',
+  'Mobile Applications',
 ];
+export const projectEcosystems: readonly ProjectEcosystem[] = [
+  'Fuel Station',
+  'Cloakroom',
+  'Financial Engineering',
+];
+
+// The two source-informed drafts are available in the local development review only.
+// Production continues to expose the pre-existing owner-review routes under noindex.
+export const visibleCaseStudies: readonly CaseStudy[] = environment.production
+  ? caseStudies.filter((study) => study.publicationStatus !== 'internal-review')
+  : caseStudies;

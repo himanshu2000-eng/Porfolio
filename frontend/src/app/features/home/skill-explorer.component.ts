@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SkillBadgeComponent } from '../../shared/ui/skill-badge.component';
 import { portfolioContent } from '../../content/portfolio-content';
+import { visibleCaseStudies } from '../../content/case-studies';
 
 @Component({
   selector: 'app-skill-explorer',
-  imports: [SkillBadgeComponent],
+  imports: [SkillBadgeComponent, RouterLink],
   template: `
     <div class="skill-explorer">
       <div class="skill-explorer__filters" role="group" aria-label="Explore technical skills">
@@ -41,6 +43,17 @@ import { portfolioContent } from '../../content/portfolio-content';
             <app-skill-badge [label]="skill" />
           }
         </div>
+        @for (project of relatedProjects(); track project.slug) {
+          <a
+            [routerLink]="[
+              project.slug === 'nordic-bank-api' || project.slug === 'fuel-station-mobile-app'
+                ? '/projects'
+                : '/work',
+              project.slug,
+            ]"
+            >{{ project.title }} case study ↗</a
+          >
+        }
       </div>
     </div>
   `,
@@ -52,5 +65,10 @@ export class SkillExplorerComponent {
   readonly selectedGroupId = signal(this.groups[0]!.id);
   readonly selectedGroup = computed(
     () => this.groups.find((group) => group.id === this.selectedGroupId()) ?? this.groups[0]!,
+  );
+  readonly relatedProjects = computed(() =>
+    visibleCaseStudies.filter((project) =>
+      this.selectedGroup().relatedProjectSlugs?.includes(project.slug),
+    ),
   );
 }

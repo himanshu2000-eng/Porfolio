@@ -1,3 +1,4 @@
+import { internalArchitectureDiagrams } from './internal-architecture-diagrams';
 export type DiagramKind = 'system' | 'workflow';
 export type DiagramClassification =
   'Conceptual' | 'Source-informed draft' | 'Approved sanitized architecture';
@@ -45,6 +46,7 @@ const flow = (from: string, to: string, label: string): ArchitectureFlow => ({ f
 // All diagrams are editorial concepts derived from the supplied topics and the Phase 5 request.
 // They do not describe verified implementation topology or claim a personal contribution.
 export const architectureDiagrams: Readonly<Record<string, readonly ArchitectureDiagram[]>> = {
+  ...internalArchitectureDiagrams,
   'fuel-station-erp': [
     {
       id: 'fuel-system',

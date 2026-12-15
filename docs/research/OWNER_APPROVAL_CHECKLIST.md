@@ -1,5 +1,14 @@
 # Owner review and publication checklist
 
+## Phase 15 decisions for the two new studies
+
+- [ ] Approve both titles for public use.
+- [ ] Confirm personal role, modules, decisions, challenges and firsthand lessons for each.
+- [ ] Approve sanitized architecture and precise financial/mobile capability wording.
+- [ ] Confirm rights and data removal for each screenshot or asset; none is included now.
+- [ ] Review final public text and authorize replacing the production empty modules.
+
+
 Phase 13 research is a draft for review. No checked-out professional repository has been authorized for public disclosure through this request alone.
 
 ## For each candidate case study

@@ -4,6 +4,7 @@ export interface SkillCategory {
   readonly description: string;
   readonly skills: readonly string[];
   readonly context: 'professional' | 'portfolio-demo' | 'review';
+  readonly relatedProjectSlugs?: readonly string[];
 }
 
 export interface CapabilitySection {
@@ -103,6 +104,7 @@ export const portfolioContent: PortfolioContent = {
       description: 'Python services and API design are central to my professional work.',
       skills: ['Python', 'FastAPI', 'REST APIs'],
       context: 'professional',
+      relatedProjectSlugs: ['fuel-station-erp', 'nordic-bank-api'],
     },
     {
       id: 'frontend',
@@ -117,6 +119,7 @@ export const portfolioContent: PortfolioContent = {
       description: 'Building mobile product interfaces with Flutter.',
       skills: ['Flutter'],
       context: 'professional',
+      relatedProjectSlugs: ['cloakroom-flutter-mobile', 'fuel-station-mobile-app'],
     },
     {
       id: 'database',

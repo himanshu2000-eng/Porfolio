@@ -1,5 +1,10 @@
 # Engineering evidence matrix
 
+## Phase 15 additions and limits
+
+The Nordic source contains transaction/status, partner, webhook, two-factor, Redis, migration and scheduled-job modules. The Fuel Station Flutter source contains role-specific dashboards, shift, nozzle, tank, cash, customer, payment and stock screens/controllers plus an HTTP service. These are repository-presence findings only; see the two Phase 15 analyses. No end-to-end workflow, deployed behavior, compliance, personal role or ownership was verified. The nine new diagrams remain conceptual in local review and are absent from production bundles.
+
+
 Reviewed 2026-12-11. **Implemented** means a source handler/model plus a corroborating client path or test was found; it does not mean runtime or production verification. **Partially implemented** means a narrower source path exists than the requested capability or its integration is unclear. **Not found** means this bounded source review found no distinct path; it does not prove absence. **Cannot verify** means available source cannot establish the behavior. All entries describe repository functionality, never personal authorship. Evidence references are sanitized module/test names, not private paths or code.
 
 ## Fuel Station ERP

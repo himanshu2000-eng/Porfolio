@@ -8,4 +8,6 @@ export const approvedScreenshots: Readonly<Record<string, readonly ApprovedScree
   'fuel-station-erp': [],
   'cloakroom-communication-platform': [],
   'cloakroom-flutter-mobile': [],
+  'nordic-bank-api': [],
+  'fuel-station-mobile-app': [],
 };
