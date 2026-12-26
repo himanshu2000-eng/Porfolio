@@ -22,6 +22,31 @@ class Settings(BaseSettings):
     ai_api_key: str | None = None
     ai_chat_model: str | None = None
     ai_embedding_model: str | None = None
+    llm_provider: Literal["gemini", "compatible", "openrouter"] = "openrouter"
+    openrouter_api_key: str | None = None
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    openrouter_model: str | None = None
+    openrouter_free_only: bool = True
+    openrouter_http_referer: str | None = None
+    openrouter_app_title: str = "Himanshu Portfolio AI"
+    embedding_provider: Literal["gemini"] = "gemini"
+    gemini_api_key: str | None = None
+    gemini_model: str | None = None
+    gemini_embedding_model: str | None = None
+    ai_enabled: bool = True
+    ai_streaming_enabled: bool = True
+    ai_temperature: float = Field(default=0.3, ge=0, le=1)
+    ai_max_output_tokens: int = Field(default=1024, ge=64, le=2048)
+    ai_max_input_characters: int = Field(default=2000, ge=100, le=4000)
+    ai_max_conversation_messages: int = Field(default=10, ge=0, le=20)
+    ai_rate_limit_per_minute: int = Field(default=3, ge=1, le=60)
+    ai_daily_limit_per_client: int = Field(default=10, ge=1, le=1000)
+    ai_global_daily_limit: int = Field(default=40, ge=1, le=100000)
+    ai_max_concurrent_requests: int = Field(default=3, ge=1, le=20)
+    ai_daily_token_budget: int = Field(default=100000, ge=1000)
+    ai_request_timeout_seconds: int = Field(default=60, ge=5, le=120)
+    ai_allow_mock_responses: bool = False
+    rag_top_k: int = Field(default=5, ge=1, le=10)
     rag_chunk_chars: int = Field(default=700, ge=200, le=1600)
     rag_chunk_overlap: int = Field(default=100, ge=0, le=300)
     contact_smtp_host: str | None = None
@@ -40,6 +65,18 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_security(self) -> "Settings":
+        if self.ai_allow_mock_responses and self.app_env == "production":
+            raise ValueError("AI_ALLOW_MOCK_RESPONSES cannot be enabled in production")
+        if self.llm_provider == "openrouter":
+            if self.openrouter_base_url != "https://openrouter.ai/api/v1":
+                raise ValueError("OPENROUTER_BASE_URL must be the official API origin")
+            if self.openrouter_model and not re.fullmatch(
+                r"[A-Za-z0-9][A-Za-z0-9._:/-]{1,127}", self.openrouter_model
+            ):
+                raise ValueError("Invalid OpenRouter model identifier")
+        for model in (self.gemini_model, self.gemini_embedding_model):
+            if model and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{1,99}", model):
+                raise ValueError("Gemini model identifiers must be simple model names")
         if self.rag_chunk_overlap >= self.rag_chunk_chars:
             raise ValueError("RAG_CHUNK_OVERLAP must be smaller than RAG_CHUNK_CHARS")
         if self.ai_base_url:

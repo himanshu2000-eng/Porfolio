@@ -15,7 +15,7 @@ from sqlalchemy import Engine, text
 
 from app.rag.corpus import CORPUS_VERSION, DOCUMENTS, SourceDocument
 
-VECTOR_DIMS = 256
+VECTOR_DIMS = 384
 
 
 class NoProviderRedirect(HTTPRedirectHandler):
@@ -131,7 +131,7 @@ def validate_vector(vector: list[float]) -> None:
     if len(vector) != VECTOR_DIMS or any(
         not isinstance(item, (int, float)) or not math.isfinite(item) for item in vector
     ):
-        raise ValueError("Embedding provider must return 256 finite dimensions")
+        raise ValueError("Embedding provider must return 384 finite dimensions")
 
 
 def ingest(
@@ -198,6 +198,12 @@ def vector_search(
     engine: Engine, provider: EmbeddingProvider, question: str, limit: int = 3
 ) -> list[Hit]:
     vector = provider.embed([question])[0]
+    return vector_search_vector(engine, vector, provider.model, limit)
+
+
+def vector_search_vector(
+    engine: Engine, vector: list[float], model: str, limit: int = 3
+) -> list[Hit]:
     validate_vector(vector)
     with engine.connect() as connection:
         rows = (
@@ -213,7 +219,7 @@ def vector_search(
                 {
                     "embedding": json.dumps(vector),
                     "version": CORPUS_VERSION,
-                    "model": provider.model,
+                    "model": model,
                     "limit": limit,
                 },
             )
@@ -227,6 +233,17 @@ def vector_search(
         )
         for row in rows
     ]
+
+
+def rank_hybrid(question: str, hits: list[Hit], limit: int) -> list[Hit]:
+    """Rerank a bounded semantic candidate set with title/content term overlap."""
+    query_terms = terms(question)
+
+    def score(hit: Hit) -> float:
+        overlap = len(query_terms & terms(hit.chunk.title + " " + hit.chunk.content))
+        return hit.score + 0.15 * overlap / max(1, len(query_terms))
+
+    return sorted(hits, key=lambda hit: (-score(hit), -hit.score, hit.chunk.id))[:limit]
 
 
 def grounded_answer(answer: str, hits: list[Hit]) -> bool:

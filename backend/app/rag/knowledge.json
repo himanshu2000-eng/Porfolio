@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-15-assistant-v2",
+  "version": "2026-12-20-intelligence-v1",
   "documents": [
     {
       "id": "profile",
@@ -13,6 +13,13 @@
       "title": "Technical skills",
       "path": "/#skills",
       "content": "The owner supplied Python, FastAPI, Angular, Flutter, REST APIs, WebSocket, accounting systems, real-time communication, production deployment, CI/CD and monitoring as areas of expertise. These are skill areas, not quantified achievements. PostgreSQL is part of this portfolio's implementation; professional database scope remains unverified.",
+      "approved": true
+    },
+    {
+      "id": "contact",
+      "title": "Public professional contact paths",
+      "path": "/connect",
+      "content": "The portfolio contact page at /connect links to Himanshu Gondaliya's owner-supplied public GitHub profile at https://github.com/himanshu2000-eng and LinkedIn profile at https://in.linkedin.com/in/himanshu-gondaliya-b11ba335a. The resume and direct email delivery are unavailable until approved information is supplied. These public profile links are the available professional contact paths.",
       "approved": true
     },
     {
@@ -48,6 +55,62 @@
       "title": "API playground",
       "path": "/lab/api",
       "content": "The API playground sends real requests to a fixed catalog of portfolio-owned endpoints. It demonstrates health, pagination, filtering, validation, standardized errors and the separate synthetic accounting workflow. It shows actual responses and a curated OpenAPI schema. It is not an unrestricted proxy or a professional project API.",
+      "approved": true
+    },
+    {
+      "id": "experience",
+      "title": "Owner-supplied Python development experience",
+      "path": "/#profile",
+      "content": "The owner supplied four years of experience, a current Python Developer designation and Keypress IT Service as the current company. The experience length and current role require a freshness check before publication. Employment dates, prior employers and exact personal project contributions have not been approved.",
+      "approved": true
+    },
+    {
+      "id": "education-status",
+      "title": "Education evidence status",
+      "path": "/#profile",
+      "content": "No degree, school, graduation date or other education detail has been approved for this portfolio. The public assistant must not infer education from skills or work history.",
+      "approved": true
+    },
+    {
+      "id": "rag-lab",
+      "title": "Portfolio AI RAG lab",
+      "path": "/lab/assistant",
+      "content": "The portfolio AI assistant is a demonstration over an operator-reviewed public knowledge manifest. It retrieves approved chunks with PostgreSQL pgvector, sends bounded context to OpenRouter, streams responses with server-sent events and displays retrieved sources and timings in the AI Lab RAG inspector. The demonstration is not evidence of a professional client AI deployment.",
+      "approved": true
+    },
+    {
+      "id": "embedding-architecture",
+      "title": "Portfolio embedding architecture",
+      "path": "/lab/assistant",
+      "content": "This portfolio uses the Gemini embedding API with 384-dimensional vectors. The approved chunk index in PostgreSQL pgvector stores a provider, model and dimension identity. A model change requires rebuilding the approved index.",
+      "approved": true
+    },
+    {
+      "id": "openrouter-integration",
+      "title": "Portfolio OpenRouter integration",
+      "path": "/lab/assistant",
+      "content": "The portfolio's server-side OpenRouter integration checks model catalog pricing before generation and permits only verified zero-cost models in free-only mode. Provider credentials stay on the backend. Daily usage counters, request limits and concurrency controls protect the public demonstration. Free-model availability and answer quality can vary.",
+      "approved": true
+    },
+    {
+      "id": "portfolio-access-controls",
+      "title": "Portfolio AI access controls",
+      "path": "/lab/agent",
+      "content": "The portfolio AI Lab permits only a fixed set of read-only or synthetic agent tools. Visitors cannot choose arbitrary tool names, provider hosts or database queries. The public RAG assistant has no upload or ingestion endpoint. These are controls in the portfolio demonstration, not claims about professional project authentication or authorization.",
+      "approved": true
+    },
+    {
+      "id": "portfolio-database",
+      "title": "Portfolio database engineering demonstration",
+      "path": "/lab/assistant",
+      "content": "The portfolio backend uses PostgreSQL for approved RAG chunks and daily AI usage counters. The pgvector extension supports cosine-similarity retrieval over versioned embeddings. The separate accounting lab keeps invented transactions in an isolated temporary session; it does not use or describe a professional production database.",
+      "approved": true
+    },
+    {
+      "id": "ai-lab-capabilities",
+      "title": "Interactive AI Lab capabilities",
+      "path": "/lab",
+      "content": "The portfolio Engineering Lab includes a synthetic accounting simulator, an isolated two-client WebSocket demonstration, a fixed-catalog FastAPI playground, an approved-content RAG assistant and a bounded agent tool playground. These are portfolio demonstrations and must not be described as features of the owner-named professional projects.",
       "approved": true
     }
   ]

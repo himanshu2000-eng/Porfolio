@@ -8,9 +8,13 @@
 # Python
 .venv/
 .uv-cache/
+backend/model-cache/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.pytest_tmp*/
+.docker-recovery/
+frontend/proxy.host-check.conf.json
 .ruff_cache/
 .coverage
 htmlcov/
@@ -24,6 +28,7 @@ playwright-report/
 test-results/
 
 # Local tooling and editor files
+.cache/
 .tools/
 node-portable.zip
 node-shasums.txt

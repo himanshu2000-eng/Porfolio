@@ -1,5 +1,7 @@
 # Permanent repository instructions
 
+AI generation and embeddings must use external APIs only. Never add local model inference, model downloads, GPU dependencies, or a Docker requirement to the native startup path.
+
 These instructions apply to all future work in this repository. The user's current request and explicit instructions take precedence.
 
 ## Scope and workflow

@@ -1,5 +1,32 @@
 # Proposed architecture
 
+## Current API-only RAG path (2026-12-26)
+
+Angular calls FastAPI. FastAPI uses the Gemini embedding API for 384-dimensional document and query vectors, PostgreSQL/pgvector for local numerical retrieval, and OpenRouter for streamed generation. Model identity includes provider, model and dimensions; old FastEmbed vectors cannot mix with new results. Native execution uses an existing PostgreSQL service and does not require Docker. Earlier architecture sections below describe historical phases.
+
+## OpenRouter migration (2026-12-20)
+
+`/api/v1/ai` now selects OpenRouter for generation when `LLM_PROVIDER=openrouter`.
+`LocalEmbeddings` generates normalized 384-dimensional MiniLM vectors off the async event loop.
+The existing PostgreSQL pgvector index remains the store; migration 0004 clears incompatible
+256-dimensional vectors and changes the column to 384 dimensions. Run ingestion once after
+migration. The approved JSON manifest remains the only indexed source. The existing Angular
+launcher, conversation state, SSE route and inspector consume the same backend. OpenRouter
+model catalog and free pricing are checked before generation; a missing charge field fails closed.
+The earlier Gemini description below documents the previous implementation.
+
+## Gemini live RAG extension (2026-12-19)
+
+The local backend environment selects `gemini-3.1-flash-lite` for generation and
+`gemini-embedding-001` for 256-dimensional RAG vectors. A generation model cannot be
+used as the embedding adapter. Either missing setting leaves AI unavailable without
+blocking the portfolio. The operator CLI lists all models and advertised actions for
+the configured key before the live verification request.
+
+The new `/api/v1/ai` routes use `google-genai` behind `GeminiProvider`. They reuse the approved JSON manifest, incremental pgvector indexing, 256-dimensional embeddings, Angular conversation service and global launcher. The live route embeds each query, retrieves up to `RAG_TOP_K` persisted chunks, sends only public excerpts to Gemini, and sends provider text deltas over SSE. A PostgreSQL daily counter enforces shared request and token admission across workers using the same database. The original `/api/v1/assistant` adapter remains for existing demos and compatibility; the public chat UI calls `/api/v1/ai`. Local CLI commands handle indexing and model verification.
+
+The inspector displays backend-measured durations, retrieved public excerpts, similarity scores and provider usage when available. Status reports configuration only; connectivity and index readiness require operator checks.
+
 ## Himanshu AI assistant upgrade
 
 A root-level floating launcher and `/lab/assistant` use one Angular signal service, so conversation state survives navigation between them. The service calls the existing FastAPI assistant route through same-origin SSE. The backend uses the versioned approved JSON knowledge manifest, pgvector similarity search and a configured HTTPS provider. The provider adapter yields real upstream deltas; the API buffers each cited sentence until strict source verification passes before sending it to the client. The RAG inspector exposes public retrieved excerpts, scores and measured retrieval/generation times. Missing provider configuration remains an explicit offline source-explorer state. No visitor chat is stored in PostgreSQL. See [assistant operations](AI_ASSISTANT_OPERATIONS.md).
@@ -155,3 +182,26 @@ The production frontend image serves the static output through Nginx. A separate
 ## Phase 15 visual enhancement
 
 The existing CSS token system supplies emerald/slate surfaces and restrained violet atmosphere. Shared card, button, navigation and diagram styles provide the upgrade without changing routes, content models, SSR, APIs or storage. No theme service, browser-side animation logic or dependencies were added. The application currently has one dark theme.
+# Lightweight RAG embedding update (2026-12-20)
+
+The active OpenRouter route embeds approved corpus chunks and visitor queries with
+FastEmbed 0.10.0 using the CPU ONNX Runtime and the 384-dimensional
+`BAAI/bge-small-en-v1.5` model. The existing PostgreSQL/pgvector table stores vectors;
+its `embedding_model` column holds a versioned fingerprint of the encoder package,
+method, ONNX weights and tokenizer assets. Queries filter by this exact identity and
+corpus version. Operator ingestion computes new vectors before replacing the approved
+RAG rows in one database transaction. The Dockerfile prepares the model in the builder
+stage so runtime startup does not need a model download.
+
+## AI answer reliability update (2026-12-20)
+
+The live assistant normalizes short follow-ups and a bounded set of English,
+Gujarati, Hindi and Roman Gujarati intent terms before embedding. It retrieves a
+bounded pgvector candidate set, then reranks it with title/content term overlap.
+The RAG inspector reports cosine scores and the answer path separately. Narrow
+contact, profile, experience, education-status and skill questions can return an
+exact approved source sentence with a citation without calling OpenRouter. Other
+questions use a delimited source prompt with stable chunk IDs. Model text is held
+until a complete cited claim is checked against the referenced approved chunk;
+malformed or unsupported claims are replaced with an unverified response. A true
+retrieval gap has its own status. No new database, model or external API was added.

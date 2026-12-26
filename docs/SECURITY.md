@@ -1,5 +1,11 @@
 # Security and privacy plan
 
+## Gemini live assistant extension (2026-12-19)
+
+The Gemini key stays in FastAPI's environment. The public assistant has no tools, uploads, filesystem access or ingestion route. Query and history bounds, concurrency, a timeout, PostgreSQL daily quotas, a process-local minute limit and output caps constrain spending. Client addresses are HMAC-hashed before daily storage. Request logging records metadata, not chat content. Provider errors are mapped to public messages. Nginx disables API response buffering. Missing configuration leaves the main portfolio available.
+
+Retrieved text and visitor messages are explicitly untrusted in the Gemini system instruction. Citations are limited to retrieved source indices. LLM wording cannot be deterministically proven faithful to source excerpts, so generated claims still need owner review before public release. Minute limiting, concurrent requests and duplicate question protection are process-local; daily limits coordinate through PostgreSQL. The model check is an operator command, not a live readiness probe.
+
 ## Himanshu AI assistant upgrade
 
 The public chat retains the existing approved-corpus boundary and never indexes Phase 15 internal project drafts or raw repositories. The knowledge manifest validates an explicit approval flag, local source path, lengths and duplicates. Requests are bounded by 500-character questions, six history turns, a 2,400-character history budget, 4 KiB body limit, per-source and global rate caps, two concurrent streaming calls, provider timeouts and 300 output tokens. Credentials remain server-side. Provider deltas are buffered and source-validated before SSE release. Angular escapes raw HTML and renders only a small set of local-link Markdown; Angular also sanitizes the rendered HTML binding. The frontend aborts on stop or timeout. Process-local limits and possible upstream billing after client disconnect remain residual limitations. Live provider and database indexing have not been verified in this workspace.
@@ -102,3 +108,45 @@ Contact POSTs require same-site Origin, strict field limits and an overall 4 KiB
 Production FastAPI requests are restricted to configured hostnames plus local health probes. The production proxy template accepts `X-Real-IP` only from an operator-specified `TRUSTED_PROXY_IP`, then overwrites forwarded client IP data before the internal API. The exact trusted source must be measured in the deployment because Docker port forwarding may change it. The API remains on the internal Compose network with one worker; the frontend port binds to loopback. Nginx adds CSP, frame denial, no-sniff, referrer and permissions headers, an 8 KiB edge body limit, gzip and static cache rules. HSTS and certificate validation belong at the outer HTTPS proxy and require deployment verification. The AI provider transport now refuses redirects and enforces its response-size cap even without a length header; public callers cannot select its URL. SQL calls remain parameterized, Angular templates escape API text, and no visitor input reaches an unrestricted shell, URL proxy or agent tool.
 
 The npm and uv lockfile audits reported no known vulnerabilities during the local audit. This is a snapshot, not a guarantee against new advisories. Draft case study routes emit `noindex`, but they remain accessible by URL; publication approval is still required before public release. Resume and contact delivery remain gated. The domain, TLS chain, Docker builds, live migration, real provider behavior and public security headers have not been verified in a deployment. See [the production runbook](PRODUCTION_RUNBOOK.md).
+# OpenRouter migration note (2026-12-20)
+
+OpenRouter credentials stay in backend environment variables. Requests use only the approved
+public corpus, bounded visitor history, and a provider preference that denies data collection
+and disables fallback routing. Free-only mode requires zero catalog pricing for prompt,
+completion and request charges and sends zero maximum prompt/completion pricing. A live
+provider/privacy review and production rate-limit verification remain pending. OpenRouter
+and its downstream model provider may have separate retention practices; review the current
+provider policy before production activation.
+# Lightweight embedding integrity (2026-12-20)
+
+The active local embedding adapter allows one approved BGE model and explicitly
+selects ONNX Runtime's CPU execution provider. The index identity includes the
+FastEmbed version and SHA-256 of all downloaded model assets, including the tokenizer.
+Retrieval filters on that identity and corpus version, preventing use of incompatible
+stored vectors. The model cache is ignored by Git and excluded from the Docker build
+context; the production image fetches it during its builder stage. A public request
+cannot choose a model, trigger ingestion, or modify the index. Production model
+download availability and container resource limits remain to be verified.
+
+## AI answer diagnostics and residual limits (2026-12-20)
+
+The public RAG inspector exposes bounded status labels for retrieval, deterministic
+answers, generated answers, unavailable evidence and citation validation. It does
+not expose raw rejected model output, hidden instructions, credentials or reasoning.
+Generated factual claims must match text from an explicitly cited approved chunk;
+source references are normalized only after checking their identity. Deterministic
+answers copy a sentence from an approved chunk. Public professional project
+details remain excluded until owner approval. This strict contract can reject a
+valid paraphrase or translation, and live free-model grounded-answer reliability
+has not been reverified because the configured daily quota is exhausted. Process
+limits and provider privacy review remain production work.
+
+The later live-evaluation helper performs a read-only persistent quota preflight
+for the same `testclient` identity used by the API test client. It refuses to run
+unless free-only `openrouter/free` is configured and all four requests in the
+selected window fit the remaining per-client, global and token reserve budgets.
+The API guard still enforces the limits on every request. Citation-format metadata
+contains only an enum and punctuation flag; it does not reveal rejected model text.
+# API-only update (2026-12-26)
+
+Generation and embedding keys remain server-side. The active RAG path has no local inference or automatic model download. Approved manifest excerpts alone are eligible for indexing; the operator controls ingestion and API budget. Provider failure returns an unavailable response, with no local fallback. The existing PostgreSQL database and historical Docker deployment configuration remain optional operational dependencies. Prior local-embedding descriptions below are historical.

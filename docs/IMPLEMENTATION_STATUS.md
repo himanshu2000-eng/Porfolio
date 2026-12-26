@@ -1,5 +1,105 @@
 # Implementation status
 
+## API-only infrastructure optimization (2026-12-26)
+
+OpenRouter generation is retained. The active RAG embedding path now calls the Gemini API at 384 dimensions; the local FastEmbed/ONNX adapter and locked dependencies were removed. Native PowerShell startup scripts were added. Backend tests: 65 passed, one skipped; Ruff and compilation passed. Frontend and live service checks are recorded in the [regression report](../AI_RAG_REGRESSION_REPORT.md). Existing pgvector rows use the old model identity and require an operator-controlled cloud reindex. No live embedding or production runtime claim is made. Earlier sections below are historical reports.
+
+## Manual AI RAG check (2026-12-21)
+
+The local backend passed 64 tests (one skipped), Ruff, approved-manifest validation, read-only index inspection and retrieval checks. Two guarded real OpenRouter API requests produced one grounded cited answer and one `generation_empty` fallback. The running API container is unhealthy because its older environment lacks required Python modules. Public/containerized AI service and consistent answer quality are not verified. See the [validation report](../AI_RAG_FINAL_VALIDATION_REPORT.md).
+
+## RAG live evaluation rescheduling (2026-12-20)
+
+The original hidden runner for 2026-12-21 00:05 UTC was stopped by exact
+process identity; no matching runner remains. The script now targets 13:35 UTC
+(19:05 IST), with duplicate protection, dependency checks, and read-only quota
+checks before each window. A persistent Windows scheduled task is **not yet
+registered**; the owner requested approval before its creation. No live request
+was made during rescheduling. See the [final validation report](../AI_RAG_FINAL_VALIDATION_REPORT.md).
+
+## Scheduled RAG live validation (2026-12-20)
+
+The 14:07 UTC read-only quota preflight still found zero requests for the
+existing test client. A local one-shot runner is waiting for 2026-12-21
+00:05 UTC to recheck quota and, if allowed, run both guarded free-router
+evaluation windows. Results are pending in `backend/live_eval_2026-12-21.log`;
+no new live correctness claim is made. See the
+[final validation report](../AI_RAG_FINAL_VALIDATION_REPORT.md).
+
+## AI RAG project approval and final validation (2026-12-20)
+
+Six individually reviewable professional project knowledge drafts and 37
+separate proposed evaluation questions are prepared but unapproved and not
+indexed. The approved manifest remains at 16 documents. The persistent quota
+preflight found zero remaining requests for the configured test client on
+2026-12-20 UTC (global remaining 25/40, token-reserved capacity 81); no new
+live OpenRouter call was made. A two-window, quota-gated live evaluation helper
+is prepared for a later quota day. Strict generated-answer grounding remains
+unchanged; faithful paraphrase and translation examples are still rejected.
+Backend checks passed (64 tests, one skipped; Ruff and compilation passed).
+Frontend typecheck, seven unit tests and build passed. Live answer quality,
+project approvals and deployment verification remain blockers. See the
+[final validation report](../AI_RAG_FINAL_VALIDATION_REPORT.md).
+
+## AI RAG answer reliability and knowledge quality (2026-12-20)
+
+The approved corpus has 16 documents and an operator review queue for named
+professional projects. The live path now uses bounded semantic-plus-lexical
+retrieval, source-backed deterministic answers for narrow factual questions and
+a strict generated-answer citation contract. The 35-question offline dataset
+contains 30 retrieval cases; expected-source recall@5 was 30/30 with the current
+BGE-small model. Hybrid ranking improved top-1 expected-source hits from 26/30
+to 29/30. Backend checks passed (63 tests, one skipped); frontend typecheck,
+seven unit tests, build and four assistant browser checks passed. Live generation
+comparison is pending: the configured test client had used all 10 daily requests,
+and the limit was not reset. The assistant is not production-ready. See the
+[intelligence improvement report](../AI_RAG_INTELLIGENCE_IMPROVEMENT_REPORT.md).
+
+## Lightweight RAG optimization (2026-12-20)
+
+The active OpenRouter RAG path now uses FastEmbed 0.10.0, CPU ONNX Runtime 1.32.0
+and a 384-dimensional BGE-small model. All eight approved pgvector rows were
+rebuilt with an identity containing the package version and model-asset fingerprint;
+the old MiniLM identity returns zero rows. PyTorch, Sentence Transformers and NVIDIA
+packages are absent from the new lock. The installed backend environment fell from
+about 999 MB to 247 MB, with a 64 MB model cache on D. C-drive free space was
+22.81 GB before and 22.45 GB at the last check. No Docker build was run.
+
+Backend regression, lint and compile checks passed (55 tests, one skipped).
+Frontend typecheck, seven unit tests and the production build passed. The live
+Chromium launcher/inspector flow passed. Real OpenRouter SSE returned responses and
+retrieval data. The final two-turn check produced one citation on the follow-up,
+while the first turn had none; reliable cited-answer quality remains a blocker.
+The next live retry hit the configured daily usage limit on its second turn.
+See [the optimization report](../AI_RAG_LIGHTWEIGHT_OPTIMIZATION_REPORT.md).
+
+## Live OpenRouter verification (2026-12-20)
+
+Authentication, free-router generation and streaming succeeded using the owner's
+backend environment. The 384-dimensional MiniLM model loaded, migration 0004 was
+applied, and all 8 approved chunks were indexed. Semantic search returned 5 chunks.
+The real SSE API completed two conversational turns and emitted inspector retrieval,
+source and timing events; the follow-up cited two sources. The first turn returned
+an uncited knowledge-gap fallback, so answer quality remains a review item.
+Backend checks: 55 passed, 1 skipped; Ruff passed. Frontend: typecheck,
+7 unit tests and production build passed. Repository-wide Prettier reports
+67 existing files. The live Chromium check of the global launcher and AI Lab
+inspector passed. The Linux API image build was interrupted after filling the
+system drive; its unused 20 GB Docker build cache was removed. Containerized
+API hosting remains unverified. Local backend, database and frontend proxy are live.
+
+## Gemini live assistant extension — local implementation (2026-12-19)
+
+The backend's ignored `.env` selects `gemini-3.1-flash-lite` for generation and
+`gemini-embedding-001` for RAG. With the owner-saved key, live SDK model listing,
+minimal generation and 256-dimensional embedding requests each returned HTTP 403.
+The provider's error text indicated that the Generative Language API has not been
+used in the associated project or is disabled. No successful live connection or
+project-specific model inventory is verified. No quota (429) or billing-specific
+error was observed. The main portfolio remains available while AI access is blocked.
+
+The public chat UI now calls the `google-genai` backed `/api/v1/ai` SSE route. Query embeddings, approved pgvector retrieval, streaming generation, citations, measured inspector data and PostgreSQL daily quotas are implemented. The owner must restore API access for the key's project, run migration 0003, index the manifest and repeat live verification. **Live calls were attempted but all returned HTTP 403; no populated index was verified.** End-to-end production readiness remains pending. Named professional project details remain excluded by the content approval ledger. See [the report](reports/PHASE_17_GEMINI_RAG.md).
+
 ## Himanshu AI upgrade — 2026-12-15
 
 The global launcher, shared multi-turn lab chat, real provider-delta SSE path, strict cited-sentence gate, RAG inspector and versioned approved-knowledge manifest are implemented locally. The provider settings are absent and live LLM generation/pgvector ingestion could not be verified; the interface remains honestly in offline source-explorer mode. This feature is **not production-ready**. See [the implementation report](reports/PHASE_16_AI_ASSISTANT_UPGRADE.md) and [operations guide](AI_ASSISTANT_OPERATIONS.md).
@@ -53,3 +153,9 @@ Phase 15 final verification: lint/typecheck/build and 5 unit tests passed; all 4
 ## Functional audit — 2026-12-12
 
 See [the functionality audit](reports/FUNCTIONALITY_AUDIT_2026-12-12.md). Current verification: 41 browser tests, 47 backend tests including live database readiness, 5 frontend unit tests, lint/typecheck/compile/build passed. Live GitHub feed returns four repositories. Database migration 0002 and pgvector 0.8.7 are present, but the RAG chunk table is empty. Resume, SMTP delivery, live AI generation/tool selection, approved case-study details/assets and public-origin sitemap/canonical output remain unavailable. Homepage AI skill copy incorrectly labels implemented offline/manual demos as planned. This audit changed documentation only.
+# OpenRouter migration status (2026-12-20)
+
+Implementation in progress: OpenRouter transport, fail-closed catalog pricing check, local
+MiniLM embeddings, pgvector dimension migration and existing SSE assistant integration are
+present. Focused backend tests pass. Live authentication, DeepSeek selection, local model
+download/indexing, full frontend regression and production hosting are not yet verified.

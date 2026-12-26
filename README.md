@@ -1,12 +1,14 @@
 # Himanshu Gondaliya — engineering portfolio
 
+The optional live assistant uses backend-only OpenRouter generation and Gemini API embeddings with the approved pgvector knowledge index. See [native execution](NATIVE_EXECUTION_GUIDE.md). Without configuration, the portfolio remains available and the assistant reports an unavailable state.
+
 Angular and FastAPI portfolio for Himanshu Gondaliya, a Python Backend & Product Engineer. The public pages are statically prerendered; interactive accounting, WebSocket, API and AI demonstrations run through isolated portfolio APIs. Professional case study narratives, actual project architecture and screenshots remain evidence-gated. Resume and contact delivery remain unavailable until approved inputs are supplied.
 
 ## Requirements
 
 - Node.js 26 and npm 11 for the Angular 22 frontend.
 - Python 3.13 and [uv](https://docs.astral.sh/uv/) for the FastAPI backend.
-- Docker Compose for the PostgreSQL development database or the full development stack.
+- A native or remotely hosted PostgreSQL server with pgvector. Docker is optional.
 
 The original selected versions are recorded in [the Phase 1 report](docs/reports/PHASE_01_IMPLEMENTATION_REPORT.md); the [final audit](docs/reports/FINAL_PRODUCTION_READINESS_AUDIT.md) records current verification and remaining release gates. Dependencies are locked in `frontend/package-lock.json` and `backend/uv.lock`.
 
@@ -15,9 +17,13 @@ The original selected versions are recorded in [the Phase 1 report](docs/reports
 Run from the repository root. In PowerShell:
 
 ```powershell
-Copy-Item .env.example .env
-docker compose --env-file .env -f infra/compose.yaml up -d db
+.\setup.ps1
+.\start.ps1
+.\status.ps1
+.\stop.ps1
 ```
+
+Configure `.env` and a reachable PostgreSQL server before starting. Run `backend/.venv/Scripts/python.exe -m alembic upgrade head` from `backend/` against that server. After changing the embedding provider, an operator must run `python -m app.rag.ingest` once to replace the incompatible index, within API quota. The AI route remains unavailable without both cloud credentials. See [native execution](NATIVE_EXECUTION_GUIDE.md).
 
 In a second terminal:
 
@@ -97,3 +103,9 @@ The real database integration test runs when `INTEGRATION_DATABASE=1` and `DATAB
 | `docs/` | Blueprint, architecture, design, provenance, security, status, reports |
 
 Read [AGENTS.md](AGENTS.md) before changing the repository. See [implementation status](docs/IMPLEMENTATION_STATUS.md) for verified progress and [content source](docs/CONTENT_SOURCE.md) for publication gates. Do not add unapproved professional claims, assets, or profile links.
+# OpenRouter assistant activation
+
+Set `LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY` and an exact verified
+`OPENROUTER_MODEL` in the backend environment. See
+[OpenRouter migration report](docs/reports/OPENROUTER_DEEPSEEK_IMPLEMENTATION_REPORT.md)
+for the migration, limitations and verification commands.

@@ -7,4 +7,10 @@ describe('assistant Markdown', () => {
     expect(markdown('[external](javascript:alert(1))')).not.toContain('<a');
     expect(markdown('[Skills](/#skills)')).toContain('<a href="/#skills">');
   });
+  it('renders fenced code without allowing HTML execution', () => {
+    const rendered = markdown('```ts\n<img src=x>\n```');
+    expect(rendered).toContain('<pre><code>');
+    expect(rendered).toContain('&lt;img src=x&gt;');
+    expect(rendered).not.toContain('<img');
+  });
 });

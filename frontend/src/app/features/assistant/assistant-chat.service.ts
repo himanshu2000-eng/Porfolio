@@ -2,6 +2,7 @@ import { Injectable, signal } from '@angular/core';
 
 export interface AssistantSource {
   index: number;
+  source_id?: string;
   title: string;
   path: string;
   excerpt: string;
@@ -15,6 +16,18 @@ export interface AssistantResult {
   retrieved_count?: number;
   retrieval_ms: number;
   generation_ms?: number;
+  first_token_ms?: number;
+  input_tokens?: number;
+  output_tokens?: number;
+  model?: string;
+  provider?: string;
+  embedding_model?: string;
+  embedding_status?: string;
+  retrieval_status?: string;
+  answer_mode?: 'pending' | 'deterministic' | 'generated' | 'knowledge_gap' | 'unverified';
+  answer_status?: string;
+  citation_format?: string | null;
+  citation_punctuation?: boolean;
   total_ms?: number;
   corpus_version: string;
 }
@@ -38,9 +51,9 @@ export class AssistantChatService {
 
   async loadStatus(): Promise<void> {
     try {
-      const response = await fetch('/api/v1/assistant/status', { cache: 'no-store' });
+      const response = await fetch('/api/v1/ai/status', { cache: 'no-store' });
       if (!response.ok) throw new Error('unavailable');
-      const data = (await response.json()) as { mode: 'offline_example' | 'live_ai' };
+      const data = (await response.json()) as { mode: 'unavailable' | 'live_ai' };
       this.mode.set(data.mode);
     } catch {
       this.mode.set('unavailable');
@@ -76,8 +89,8 @@ export class AssistantChatService {
   async send(rawQuestion: string, regenerate = false): Promise<void> {
     const question = rawQuestion.trim();
     if (this.busy()) return;
-    if (question.length < 3 || question.length > 500) {
-      this.error.set('Enter a question between 3 and 500 characters.');
+    if (question.length < 3 || question.length > 2000) {
+      this.error.set('Enter a question between 3 and 2000 characters.');
       return;
     }
     const history = this.messages()
@@ -96,9 +109,9 @@ export class AssistantChatService {
     this.error.set('');
     const controller = new AbortController();
     this.controller = controller;
-    const timeout = setTimeout(() => controller.abort(), 18000);
+    const timeout = setTimeout(() => controller.abort(), 65000);
     try {
-      const response = await fetch('/api/v1/assistant/ask/stream', {
+      const response = await fetch('/api/v1/ai/chat/stream', {
         method: 'POST',
         credentials: 'same-origin',
         cache: 'no-store',
@@ -109,7 +122,7 @@ export class AssistantChatService {
       if (!response.ok || !response.body) {
         throw new Error(
           response.status === 429
-            ? 'Rate limit reached. Wait a minute.'
+            ? 'The assistant usage limit has been reached. Please try again later.'
             : 'The assistant backend is unavailable.',
         );
       }
@@ -139,7 +152,22 @@ export class AssistantChatService {
                 this.patch(replyId, {
                   result: { ...current.result, ...payload } as AssistantResult,
                 });
+            } else if (match[1] === 'model') {
+              const current = this.messages().find((message) => message.id === replyId);
+              if (current?.result)
+                this.patch(replyId, {
+                  result: { ...current.result, model: String(payload['model']) },
+                });
             } else if (match[1] === 'error') {
+              const current = this.messages().find((message) => message.id === replyId);
+              if (current?.result)
+                this.patch(replyId, {
+                  result: {
+                    ...current.result,
+                    answer_mode: 'unverified',
+                    answer_status: String(payload['reason'] ?? 'provider_error'),
+                  },
+                });
               throw new Error(String(payload['message'] ?? 'The assistant is unavailable.'));
             } else if (match[1] === 'done') {
               const current = this.messages().find((message) => message.id === replyId);

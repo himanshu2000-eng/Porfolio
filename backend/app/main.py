@@ -14,6 +14,7 @@ from starlette.responses import Response
 
 from app.api.accounting import router as accounting_router
 from app.api.agent import router as agent_router
+from app.api.ai_live import router as ai_router
 from app.api.assistant import router as assistant_router
 from app.api.contact import router as contact_router
 from app.api.health import router as health_router
@@ -81,6 +82,7 @@ app.include_router(accounting_router, prefix="/api/v1")
 app.include_router(realtime_router, prefix="/api/v1")
 app.include_router(playground_router, prefix="/api/v1")
 app.include_router(assistant_router, prefix="/api/v1")
+app.include_router(ai_router, prefix="/api/v1")
 app.include_router(agent_router, prefix="/api/v1")
 app.include_router(integrations_router, prefix="/api/v1")
 app.include_router(contact_router, prefix="/api/v1")

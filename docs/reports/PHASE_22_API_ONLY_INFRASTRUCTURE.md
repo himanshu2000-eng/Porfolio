@@ -1,0 +1,3 @@
+# Phase 22 — API-only infrastructure optimization
+
+The requested implementation changes OpenRouter RAG embeddings from local FastEmbed to the Gemini API, removes the model download path and heavy dependencies, and adds native PowerShell lifecycle scripts. See the root migration, dependency, storage, regression, cleanup and execution reports for modified files, measured results and limits. Backend tests, Ruff, compilation, frontend typecheck, tests and build passed. Live provider validation and index migration remain blocked by external service and quota prerequisites. No commit, push, deployment or publication occurred.

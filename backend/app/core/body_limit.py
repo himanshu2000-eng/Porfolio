@@ -3,6 +3,7 @@
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 MAX_ACCOUNTING_BODY = 4096
+MAX_AI_BODY = 8192
 
 
 class DemoBodyLimit:
@@ -17,6 +18,7 @@ class DemoBodyLimit:
                     "/api/v1/accounting/",
                     "/api/v1/playground/",
                     "/api/v1/assistant/",
+                    "/api/v1/ai/",
                     "/api/v1/agent/",
                     "/api/v1/contact/",
                 )
@@ -31,7 +33,12 @@ class DemoBodyLimit:
             if message["type"] == "http.disconnect":
                 return
             body.extend(message.get("body", b""))
-            if len(body) > MAX_ACCOUNTING_BODY:
+            limit = (
+                MAX_AI_BODY
+                if scope.get("path", "").startswith("/api/v1/ai/")
+                else MAX_ACCOUNTING_BODY
+            )
+            if len(body) > limit:
                 await send(
                     {
                         "type": "http.response.start",

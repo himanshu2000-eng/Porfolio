@@ -1,5 +1,32 @@
 # Content source and approval ledger
 
+## Professional AI knowledge approval draft (2026-12-20)
+
+`AI_RAG_PROJECT_KNOWLEDGE_APPROVAL.md` is a six-project owner-review draft
+based on the sanitized engineering evidence. It is not an approval or public
+knowledge source. The user requested separate project sections and explicitly
+withheld ingestion until each relevant section is approved. No title, business
+problem, module, architecture, personal contribution or interview answer from
+that draft was added to `backend/app/rag/knowledge.json`. The approved corpus
+remains at 16 documents. The separate proposed-project question set is also
+inactive until its source sections are approved and indexed.
+
+## AI knowledge review (2026-12-20)
+
+The owner asked to keep professional project details out of the public AI knowledge
+base until separately approved. The expanded manifest therefore adds only the
+previously supplied profile, experience and skills, an explicit education evidence
+status, and facts about this portfolio's own AI, API, accounting and WebSocket
+demonstrations. The eight new entries are grounded in this ledger and the local
+implementation; none attributes portfolio demonstration code to professional work.
+The named professional projects and their functionality remain excluded. The
+[AI RAG owner review queue](research/AI_RAG_OWNER_REVIEW_QUEUE.md) lists the
+publication decisions needed before they can enter the manifest.
+
+## Gemini knowledge update (2026-12-19)
+
+The versioned manifest adds one approved contact-path entry from the owner-supplied public GitHub and LinkedIn URLs and points visitors to `/connect`. It does not add named professional project narratives or private source material. Project names, personal contributions, actual architecture and detailed functionality remain excluded from AI republication pending the existing owner approval gates.
+
 ## Himanshu AI knowledge upgrade
 
 `backend/app/rag/knowledge.json` is a versioned representation of the same seven approved public documents previously embedded in `corpus.py`. No new professional project narrative, resume, individual contribution or unapproved Phase 15 draft was added. The `approved` flag is an operator assertion and must be backed by this ledger and owner review before a new entry is enabled. Project-specific functionality remains unavailable to the public assistant until publication clearance. The manifest can be edited without application-code changes, then validated and indexed through the operator CLI.
@@ -114,3 +141,8 @@ Read-only source review found implementations behind several previously supplied
 ## Phase 14 owner-review content
 
 The Phase 14 request supplies a supporting statement and seven professional positioning areas. The homepage uses those as a local draft and visibly separates the AI lab from professional experience. Specific financial API responsibility remains expressly pending owner confirmation. Source-informed ERP, Cloakroom and financial narratives and diagram drafts are stored only in Git-ignored `docs/private/phase14/`; they are not publication approvals and are not imported into the frontend, API, prerender output or AI corpus. The existing third Cloakroom Flutter Mobile page remains in place. See `docs/research/PHASE_14_CONTENT_BOUNDARY.md`.
+# AI corpus boundary (2026-12-20)
+
+The OpenRouter assistant indexes only `backend/app/rag/knowledge.json`, which requires each
+document to be explicitly marked approved. The migration adds no professional claims or
+external assets. Owner review of this manifest remains required before public activation.

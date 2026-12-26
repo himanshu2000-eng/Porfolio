@@ -11,16 +11,25 @@ import { RouterLink } from '@angular/router';
 import { AssistantChatService } from './assistant-chat.service';
 
 export function markdown(value: string): string {
+  const codeBlocks: string[] = [];
   const escaped = value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-  return escaped
+  const withBlocks = escaped.replace(
+    /```(?:[a-zA-Z0-9+-]{0,30})\n([\s\S]*?)```/g,
+    (_match, code: string) => {
+      const index = codeBlocks.push(`<pre><code>${code}</code></pre>`) - 1;
+      return `\u0001${index}\u0002`;
+    },
+  );
+  return withBlocks
     .replace(/\[([^\]]{1,80})\]\((\/[a-zA-Z0-9/#-]{0,120})\)/g, '<a href="$2">$1</a>')
     .replace(/\*\*([^*]{1,200})\*\*/g, '<strong>$1</strong>')
     .replace(/`([^`]{1,120})`/g, '<code>$1</code>')
-    .replace(/\n/g, '<br>');
+    .replace(/\n/g, '<br>')
+    .replace(/\u0001(\d+)\u0002/g, (_match, index: string) => codeBlocks[Number(index)] ?? '');
 }
 
 @Component({
@@ -34,7 +43,7 @@ export function markdown(value: string): string {
         } @else if (chat.mode() === 'offline_example') {
           AI unavailable · approved source explorer only
         } @else if (chat.mode() === 'unavailable') {
-          Assistant backend unavailable
+          AI assistant unavailable until configured
         } @else {
           Checking assistant availability…
         }
@@ -70,8 +79,18 @@ export function markdown(value: string): string {
                     {{ result.total_ms ?? 'unavailable' }} ms
                   </p>
                   <p>
-                    Stages: validated input → approved corpus → semantic retrieval → grounded
-                    generation → citation validation
+                    Model: {{ result.model ?? 'unavailable' }} · Embedding:
+                    {{ result.embedding_status ?? 'unavailable' }} · First token:
+                    {{ result.first_token_ms ?? 'unavailable' }} ms
+                  </p>
+                  <p>
+                    Input tokens: {{ result.input_tokens ?? 'unavailable' }} · Output tokens:
+                    {{ result.output_tokens ?? 'unavailable' }}
+                  </p>
+                  <p>
+                    Retrieval: {{ result.retrieval_status ?? 'pending' }} · Answer:
+                    {{ result.answer_mode ?? 'pending' }} · Validation:
+                    {{ result.answer_status ?? 'pending' }}
                   </p>
                   @for (source of result.retrieved ?? []; track source.index) {
                     <article>
@@ -114,7 +133,7 @@ export function markdown(value: string): string {
           #questionBox
           [id]="'chat-question-' + id()"
           rows="2"
-          maxlength="500"
+          maxlength="2000"
           [value]="draft()"
           (input)="draft.set(value($event))"
           (keydown)="keyDown($event)"
@@ -158,6 +177,10 @@ export class AssistantChatComponent {
   readonly showInspector = input(false);
   readonly starters = [
     'What are Himanshu’s technical skills?',
+    'Tell me about Himanshu.',
+    'What accounting systems has he worked with?',
+    'Does Himanshu have mobile application experience?',
+    'How can I contact Himanshu?',
     'What can I try in the engineering lab?',
     'What is known about the professional case studies?',
   ] as const;
